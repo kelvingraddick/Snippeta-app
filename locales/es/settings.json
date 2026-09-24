@@ -16,6 +16,7 @@
     "language": "🌐 Idioma",
     "appExtensions": "📱 Extensiones de la aplicación",
     "notifications": "🔔 Notificaciones",
+    "data": "💾 Datos",
     "inAppPurchase": "🛒 Compra en la aplicación",
     "getInTouch": "📝 Ponte en contacto",
     "info": "ℹ️ Información"
@@ -49,6 +50,7 @@
     "homeScreenWidget": "Widget de pantalla de inicio",
     "systemSettings": "Configuración del sistema",
     "resetFeatureAlerts": "Restablecer alertas de funciones",
+    "importExport": "Importar y exportar",
     "restorePurchases": "Restaurar compras",
     "manageSubscription": "Administrar suscripción",
     "leaveReview": "Dejar una reseña",
@@ -76,10 +78,75 @@
     "snippetaProSubscription": "Suscripción Snippeta Pro",
     "theme": "tema"
   },
+  "importExport": {
+    "title": "Importar y exportar",
+    "description": "Crea una copia de seguridad de una biblioteca completa o cópiala entre En el dispositivo y la Nube.",
+    "warning": "Las copias contienen el texto de tus fragmentos y no están cifradas. Guárdalas en un lugar seguro.",
+    "sections": { "export": "Exportar copia", "import": "Importar copia", "copy": "Copiar bibliotecas" },
+    "sources": { "onDevice": "En el dispositivo", "cloud": "Nube" },
+    "actions": {
+      "exportOnDevice": "Exportar copia del dispositivo",
+      "exportCloud": "Exportar copia de la Nube{{suffix}}",
+      "importBackup": "Importar un archivo de copia",
+      "copyOnDeviceToCloud": "Copiar del dispositivo a la Nube{{suffix}}",
+      "copyCloudToOnDevice": "Copiar de la Nube al dispositivo{{suffix}}",
+      "merge": "Combinar con la biblioteca existente",
+      "replace": "Reemplazar la biblioteca existente",
+      "confirmReplace": "Reemplazar biblioteca",
+      "loginSuffix": " (inicio de sesión requerido)"
+    },
+    "sheets": {
+      "destinationTitle": "Elige un destino",
+      "destinationMessage": "¿Dónde se debe importar esta copia?",
+      "modeTitle": "Elige cómo importar",
+      "modeMessage": "{{source}} contiene {{snippetCount}} fragmentos, incluidos {{groupCount}} grupos. {{destination}} contiene actualmente {{existingSnippetCount}} fragmentos, incluidos {{existingGroupCount}} grupos.",
+      "replaceTitle": "¿Reemplazar la biblioteca de {{destination}}?",
+      "replaceMessage": "Esto eliminará {{deleteCount}} fragmentos existentes de {{destination}} e importará {{importCount}} fragmentos. No se puede deshacer."
+    },
+    "messages": {
+      "loginRequired": "Inicia sesión para transferir bibliotecas de la Nube.",
+      "exportSuccess": "Copia exportada correctamente",
+      "importSuccess": "Se importaron {{count}} fragmentos en {{destination}}"
+    },
+    "errors": {
+      "UNKNOWN": "La operación de la biblioteca falló. Inténtalo de nuevo.",
+      "INVALID_JSON": "Este archivo no contiene JSON válido.",
+      "INVALID_LIBRARY": "Esta no es una copia válida de Snippeta.",
+      "INVALID_FORMAT": "Este no es un archivo de copia de Snippeta.",
+      "INVALID_SOURCE": "Esta copia tiene un origen no válido.",
+      "INVALID_EXPORTED_AT": "Esta copia tiene una fecha de exportación no válida.",
+      "INVALID_APP_VERSION": "Esta copia tiene una versión de aplicación no válida.",
+      "INVALID_SNIPPETS": "Esta copia tiene una lista de fragmentos no válida.",
+      "UNSUPPORTED_VERSION": "Esta copia fue creada por una versión no compatible de Snippeta.",
+      "PAYLOAD_TOO_LARGE": "Esta copia supera el límite de 10 MB.",
+      "DUPLICATE_SNIPPET_ID": "Esta copia contiene identificadores duplicados.",
+      "MISSING_PARENT": "A un fragmento de esta copia le falta su grupo.",
+      "PARENT_NOT_GROUP": "Esta copia contiene una relación de grupo no válida.",
+      "HIERARCHY_CYCLE": "Esta copia contiene una relación circular de grupos.",
+      "INVALID_SNIPPET": "Esta copia contiene un fragmento no válido.",
+      "INVALID_SNIPPET_ID": "Esta copia contiene un identificador de fragmento no válido.",
+      "INVALID_PARENT_ID": "Esta copia contiene un identificador de grupo no válido.",
+      "INVALID_SNIPPET_TYPE": "Esta copia contiene un tipo de fragmento no válido.",
+      "INVALID_TITLE": "Esta copia contiene un título no válido.",
+      "INVALID_CONTENT": "Esta copia contiene texto de fragmento no válido.",
+      "INVALID_COLOR": "Esta copia contiene un color no válido.",
+      "INVALID_ORDER": "Esta copia contiene un orden no válido.",
+      "INVALID_TIME": "Esta copia contiene una fecha no válida.",
+      "FILE_EXPORT_FAILED": "No se pudo guardar el archivo de copia de seguridad.",
+      "FILE_IMPORT_FAILED": "No se pudo abrir el archivo de copia de seguridad seleccionado.",
+      "AUTHENTICATION_FAILED": "Tu sesión de la Nube ya no es válida. Inicia sesión de nuevo y vuelve a intentarlo.",
+      "TIMEOUT": "La solicitud a la Nube agotó el tiempo de espera. Inténtalo de nuevo.",
+      "CLOUD_UNAVAILABLE": "No se pudo acceder a Snippeta Cloud. Inténtalo de nuevo.",
+      "CLOUD_RESPONSE_INVALID": "Snippeta Cloud devolvió una respuesta no válida.",
+      "CLOUD_EXPORT_FAILED": "No se pudo exportar la biblioteca de la Nube.",
+      "CLOUD_IMPORT_FAILED": "No se pudo importar la biblioteca a la Nube.",
+      "TRANSACTION_FAILED": "La Nube revirtió la importación porque no pudo completarse de forma segura.",
+      "OPERATION_ID_REUSE": "No se pudo reintentar esta importación de forma segura. Iníciala de nuevo."
+    }
+  },
   "version": "<bold>Versión {{version}}</bold> (<italic>b{{build}}</italic>) • hecho con 🖤 por Wave Link",
   "themeSelectionFailed": "La selección del tema falló con error: {{error}}",
   "paywallFailed": "El muro de pago falló con error: {{error}}",
   "restoreFailed": "No se pudieron restablecer las alertas de funciones. Por favor, inténtalo de nuevo.",
   "restorePurchasesFailed": "La restauración de compras falló con error: {{error}}"
 }
-

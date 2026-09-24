@@ -24,8 +24,9 @@ import SnippetaCloudView from '../components/SnippetaCloudView';
 import ActionButton from '../components/ActionButton';
 import SettingView from '../components/SettingView';
 
-const SettingsScreen = ({ navigation }) => {
+const SettingsScreen = ({ route, navigation }) => {
   const { t } = useTranslation(['common', 'settings', 'errors']);
+  const callbacks = route.params?.callbacks || [];
   const { themer, updateThemer, startThemePreview, endThemePreview, isThemePreview, appearanceMode, updateAppearanceMode, user, isUserLoading, logout, entitlements, updateEntitlements, refreshFeatureAlerts, subscription, } = useContext(ApplicationContext);
 
   const safeAreaInsets = useSafeAreaInsets();
@@ -118,6 +119,9 @@ const SettingsScreen = ({ navigation }) => {
       let notificationSettings = [
         { label: t('settings:settings.resetFeatureAlerts'), onTapped: () => { onResetFeatureAlertsTapped(); }},
       ];
+      let dataSettings = [
+        { label: t('settings:settings.importExport'), onTapped: () => { navigation.navigate('ImportExport', { callbacks }); }},
+      ];
       let inAppPurchaseSettings = [
         { label: t('settings:settings.restorePurchases'), onTapped: () => { onRestorePurchasesTapped(); } },
         { label: t('settings:settings.manageSubscription'), onTapped: async () => { Linking.openURL(Platform.OS === 'ios' ? 'https://apps.apple.com/account/subscriptions' : 'https://play.google.com/store/account/subscriptions'); await analytics.logEvent('manage_subscription_tapped'); } }, // alternative Android: 'https://play.google.com/store/account/subscriptions?sku=YOUR_SUBSCRIPTION_ID&package=YOUR_APP_PACKAGE_NAME'
@@ -138,6 +142,7 @@ const SettingsScreen = ({ navigation }) => {
       settings.push({ title: t('settings:sections.language'), data: languageSettings });
       settings.push({ title: t('settings:sections.appExtensions'), data: appExtensionsSettings });   
       settings.push({ title: t('settings:sections.notifications'), data: notificationSettings }); 
+      settings.push({ title: t('settings:sections.data'), data: dataSettings });
       settings.push({ title: t('settings:sections.inAppPurchase'), data: inAppPurchaseSettings }); 
       settings.push({ title: t('settings:sections.getInTouch'), data: getInTouchSettings }); 
       settings.push({ title: t('settings:sections.info'), data: infoSettings });  

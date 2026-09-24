@@ -43,6 +43,7 @@ import RegisterScreen from './screens/RegisterScreen';
 import UserScreen from './screens/UserScreen';
 import KeyboardScreen from './screens/KeyboardScreen';
 import WidgetScreen from './screens/WidgetScreen';
+import ImportExportScreen from './screens/ImportExportScreen';
 
 Sentry.init({
   enabled: appSettings.SENTRY_ENABLED,
@@ -106,7 +107,9 @@ export default Sentry.wrap(function App() {
 
     initI18n().then((i18n) => { setI18nInstance(i18n); });
 
-    RevenueCat.configure()
+    storage.recoverInterruptedSnippetImport()
+      .catch(error => console.error('App.js -> startup: recovering local snippet import failed with error: ' + error.message))
+      .then(() => RevenueCat.configure())
       .then(() => loadThemeAppearanceFromStorage()
       .then(() => loginWithStorage()));
 
@@ -575,6 +578,11 @@ export default Sentry.wrap(function App() {
                     <Stack.Screen
                       name="Settings"
                       component={SettingsScreen}
+                      options={{ headerShown: false }}
+                    />
+                    <Stack.Screen
+                      name="ImportExport"
+                      component={ImportExportScreen}
                       options={{ headerShown: false }}
                     />
                     <Stack.Screen

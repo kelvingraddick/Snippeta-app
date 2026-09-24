@@ -16,6 +16,7 @@
     "language": "🌐 Language",
     "appExtensions": "📱 App extensions",
     "notifications": "🔔 Notifications",
+    "data": "💾 Data",
     "inAppPurchase": "🛒 In-app purchase",
     "getInTouch": "📝 Get in touch",
     "info": "ℹ️ Info"
@@ -49,6 +50,7 @@
     "homeScreenWidget": "Home screen widget",
     "systemSettings": "System settings",
     "resetFeatureAlerts": "Reset feature alerts",
+    "importExport": "Import & Export",
     "restorePurchases": "Restore purchases",
     "manageSubscription": "Manage subscription",
     "leaveReview": "Leave a review",
@@ -76,10 +78,82 @@
     "snippetaProSubscription": "Snippeta Pro subscription",
     "theme": "theme"
   },
+  "importExport": {
+    "title": "Import & Export",
+    "description": "Back up a whole library or copy it between On Device and Cloud.",
+    "warning": "Backup files contain your snippet text and are not encrypted. Store them somewhere secure.",
+    "sections": {
+      "export": "Export backup",
+      "import": "Import backup",
+      "copy": "Copy libraries"
+    },
+    "sources": {
+      "onDevice": "On Device",
+      "cloud": "Cloud"
+    },
+    "actions": {
+      "exportOnDevice": "Export On Device backup",
+      "exportCloud": "Export Cloud backup{{suffix}}",
+      "importBackup": "Import a backup file",
+      "copyOnDeviceToCloud": "Copy On Device to Cloud{{suffix}}",
+      "copyCloudToOnDevice": "Copy Cloud to On Device{{suffix}}",
+      "merge": "Merge with existing library",
+      "replace": "Replace existing library",
+      "confirmReplace": "Replace library",
+      "loginSuffix": " (login required)"
+    },
+    "sheets": {
+      "destinationTitle": "Choose a destination",
+      "destinationMessage": "Where should this backup be imported?",
+      "modeTitle": "Choose how to import",
+      "modeMessage": "{{source}} contains {{snippetCount}} snippets, including {{groupCount}} groups. {{destination}} currently contains {{existingSnippetCount}} snippets, including {{existingGroupCount}} groups.",
+      "replaceTitle": "Replace {{destination}} library?",
+      "replaceMessage": "This will delete {{deleteCount}} existing snippets from {{destination}} and import {{importCount}} snippets. This cannot be undone."
+    },
+    "messages": {
+      "loginRequired": "Log in to use Cloud library transfers.",
+      "exportSuccess": "Backup exported successfully",
+      "importSuccess": "Imported {{count}} snippets into {{destination}}"
+    },
+    "errors": {
+      "UNKNOWN": "The library operation failed. Please try again.",
+      "INVALID_JSON": "This file is not valid JSON.",
+      "INVALID_LIBRARY": "This is not a valid Snippeta backup.",
+      "INVALID_FORMAT": "This is not a Snippeta backup file.",
+      "INVALID_SOURCE": "This backup has an invalid source.",
+      "INVALID_EXPORTED_AT": "This backup has an invalid export date.",
+      "INVALID_APP_VERSION": "This backup has an invalid app version.",
+      "INVALID_SNIPPETS": "This backup has an invalid snippet list.",
+      "UNSUPPORTED_VERSION": "This backup was created by an unsupported version of Snippeta.",
+      "PAYLOAD_TOO_LARGE": "This backup is larger than the 10 MB limit.",
+      "DUPLICATE_SNIPPET_ID": "This backup contains duplicate snippet IDs.",
+      "MISSING_PARENT": "This backup contains a snippet whose group is missing.",
+      "PARENT_NOT_GROUP": "This backup contains an invalid group relationship.",
+      "HIERARCHY_CYCLE": "This backup contains a circular group relationship.",
+      "INVALID_SNIPPET": "This backup contains an invalid snippet.",
+      "INVALID_SNIPPET_ID": "This backup contains an invalid snippet ID.",
+      "INVALID_PARENT_ID": "This backup contains an invalid group ID.",
+      "INVALID_SNIPPET_TYPE": "This backup contains an invalid snippet type.",
+      "INVALID_TITLE": "This backup contains an invalid snippet title.",
+      "INVALID_CONTENT": "This backup contains invalid snippet content.",
+      "INVALID_COLOR": "This backup contains an invalid color.",
+      "INVALID_ORDER": "This backup contains an invalid snippet order.",
+      "INVALID_TIME": "This backup contains an invalid date.",
+      "FILE_EXPORT_FAILED": "The backup file could not be saved.",
+      "FILE_IMPORT_FAILED": "The selected backup file could not be opened.",
+      "AUTHENTICATION_FAILED": "Your Cloud login is no longer valid. Log in again and retry.",
+      "TIMEOUT": "The Cloud request timed out. Please try again.",
+      "CLOUD_UNAVAILABLE": "Snippeta Cloud could not be reached. Please try again.",
+      "CLOUD_RESPONSE_INVALID": "Snippeta Cloud returned an invalid response.",
+      "CLOUD_EXPORT_FAILED": "The Cloud library could not be exported.",
+      "CLOUD_IMPORT_FAILED": "The library could not be imported into Cloud.",
+      "TRANSACTION_FAILED": "Cloud rolled back the import because it could not be completed safely.",
+      "OPERATION_ID_REUSE": "This Cloud import could not be retried safely. Start the import again."
+    }
+  },
   "version": "<bold>Version {{version}}</bold> (<italic>b{{build}}</italic>) • made with 🖤 by Wave Link",
   "themeSelectionFailed": "Theme selection failed with error: {{error}}",
   "paywallFailed": "Paywall failed with error: {{error}}",
   "restoreFailed": "Failed to reset feature alerts. Please try again.",
   "restorePurchasesFailed": "Restoring purchases failed with error: {{error}}"
 }
-

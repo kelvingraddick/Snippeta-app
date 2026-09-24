@@ -6,6 +6,7 @@
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "lint": "eslint .",
+    "postinstall": "node scripts/patch-react-native-file-access.js",
     "start": "react-native start",
     "test": "jest"
   },
@@ -13,6 +14,7 @@
     "@expo/react-native-action-sheet": "^4.1.0",
     "@react-native-async-storage/async-storage": "^2.0.0",
     "@react-native-clipboard/clipboard": "^1.16.0",
+    "@react-native-documents/picker": "10.1.7",
     "@react-native-firebase/analytics": "^23.4.0",
     "@react-native-firebase/app": "^23.4.0",
     "@react-native-masked-view/masked-view": "^0.3.2",
@@ -24,6 +26,7 @@
     "react-i18next": "^16.3.3",
     "react-native": "^0.77.0",
     "react-native-fancy-action-sheet": "^0.0.10",
+    "react-native-file-access": "4.0.4",
     "react-native-flash-message": "^0.4.2",
     "react-native-haptic-feedback": "^2.3.3",
     "react-native-keyboard-aware-scroll-view": "^0.9.5",

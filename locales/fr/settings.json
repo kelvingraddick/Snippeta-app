@@ -16,6 +16,7 @@
     "language": "🌐 Langue",
     "appExtensions": "📱 Extensions d'application",
     "notifications": "🔔 Notifications",
+    "data": "💾 Données",
     "inAppPurchase": "🛒 Achat intégré",
     "getInTouch": "📝 Contactez-nous",
     "info": "ℹ️ Informations"
@@ -49,6 +50,7 @@
     "homeScreenWidget": "Widget de l'écran d'accueil",
     "systemSettings": "Paramètres système",
     "resetFeatureAlerts": "Réinitialiser les alertes de fonctionnalités",
+    "importExport": "Importer et exporter",
     "restorePurchases": "Restaurer les achats",
     "manageSubscription": "Gérer l'abonnement",
     "leaveReview": "Laisser un avis",
@@ -76,10 +78,75 @@
     "snippetaProSubscription": "Abonnement Snippeta Pro",
     "theme": "thème"
   },
+  "importExport": {
+    "title": "Importer et exporter",
+    "description": "Sauvegardez une bibliothèque entière ou copiez-la entre Sur l’appareil et Cloud.",
+    "warning": "Les sauvegardes contiennent le texte de vos extraits et ne sont pas chiffrées. Conservez-les dans un emplacement sûr.",
+    "sections": { "export": "Exporter une sauvegarde", "import": "Importer une sauvegarde", "copy": "Copier les bibliothèques" },
+    "sources": { "onDevice": "Sur l’appareil", "cloud": "Cloud" },
+    "actions": {
+      "exportOnDevice": "Exporter la sauvegarde de l’appareil",
+      "exportCloud": "Exporter la sauvegarde Cloud{{suffix}}",
+      "importBackup": "Importer un fichier de sauvegarde",
+      "copyOnDeviceToCloud": "Copier de l’appareil vers le Cloud{{suffix}}",
+      "copyCloudToOnDevice": "Copier du Cloud vers l’appareil{{suffix}}",
+      "merge": "Fusionner avec la bibliothèque existante",
+      "replace": "Remplacer la bibliothèque existante",
+      "confirmReplace": "Remplacer la bibliothèque",
+      "loginSuffix": " (connexion requise)"
+    },
+    "sheets": {
+      "destinationTitle": "Choisir une destination",
+      "destinationMessage": "Où cette sauvegarde doit-elle être importée ?",
+      "modeTitle": "Choisir le mode d’importation",
+      "modeMessage": "{{source}} contient {{snippetCount}} extraits, dont {{groupCount}} groupes. {{destination}} contient actuellement {{existingSnippetCount}} extraits, dont {{existingGroupCount}} groupes.",
+      "replaceTitle": "Remplacer la bibliothèque {{destination}} ?",
+      "replaceMessage": "Cette action supprimera {{deleteCount}} extraits de {{destination}} et importera {{importCount}} extraits. Elle est irréversible."
+    },
+    "messages": {
+      "loginRequired": "Connectez-vous pour transférer des bibliothèques Cloud.",
+      "exportSuccess": "Sauvegarde exportée",
+      "importSuccess": "{{count}} extraits importés dans {{destination}}"
+    },
+    "errors": {
+      "UNKNOWN": "L’opération sur la bibliothèque a échoué. Réessayez.",
+      "INVALID_JSON": "Ce fichier ne contient pas de JSON valide.",
+      "INVALID_LIBRARY": "Il ne s’agit pas d’une sauvegarde Snippeta valide.",
+      "INVALID_FORMAT": "Ce fichier n’est pas une sauvegarde Snippeta.",
+      "INVALID_SOURCE": "Cette sauvegarde contient une source incorrecte.",
+      "INVALID_EXPORTED_AT": "Cette sauvegarde contient une date d’exportation incorrecte.",
+      "INVALID_APP_VERSION": "Cette sauvegarde contient une version d’application incorrecte.",
+      "INVALID_SNIPPETS": "Cette sauvegarde contient une liste d’extraits incorrecte.",
+      "UNSUPPORTED_VERSION": "Cette sauvegarde a été créée par une version de Snippeta non prise en charge.",
+      "PAYLOAD_TOO_LARGE": "Cette sauvegarde dépasse la limite de 10 Mo.",
+      "DUPLICATE_SNIPPET_ID": "Cette sauvegarde contient des identifiants en double.",
+      "MISSING_PARENT": "Un groupe référencé par cette sauvegarde est manquant.",
+      "PARENT_NOT_GROUP": "Cette sauvegarde contient une relation de groupe incorrecte.",
+      "HIERARCHY_CYCLE": "Cette sauvegarde contient une relation de groupe circulaire.",
+      "INVALID_SNIPPET": "Cette sauvegarde contient un extrait incorrect.",
+      "INVALID_SNIPPET_ID": "Cette sauvegarde contient un identifiant d’extrait incorrect.",
+      "INVALID_PARENT_ID": "Cette sauvegarde contient un identifiant de groupe incorrect.",
+      "INVALID_SNIPPET_TYPE": "Cette sauvegarde contient un type d’extrait incorrect.",
+      "INVALID_TITLE": "Cette sauvegarde contient un titre incorrect.",
+      "INVALID_CONTENT": "Cette sauvegarde contient un texte d’extrait incorrect.",
+      "INVALID_COLOR": "Cette sauvegarde contient une couleur incorrecte.",
+      "INVALID_ORDER": "Cette sauvegarde contient un ordre incorrect.",
+      "INVALID_TIME": "Cette sauvegarde contient une date incorrecte.",
+      "FILE_EXPORT_FAILED": "Le fichier de sauvegarde n’a pas pu être enregistré.",
+      "FILE_IMPORT_FAILED": "Le fichier de sauvegarde sélectionné n’a pas pu être ouvert.",
+      "AUTHENTICATION_FAILED": "Votre connexion Cloud n’est plus valide. Reconnectez-vous et réessayez.",
+      "TIMEOUT": "La requête Cloud a expiré. Réessayez.",
+      "CLOUD_UNAVAILABLE": "Snippeta Cloud est inaccessible. Réessayez.",
+      "CLOUD_RESPONSE_INVALID": "Snippeta Cloud a renvoyé une réponse incorrecte.",
+      "CLOUD_EXPORT_FAILED": "La bibliothèque Cloud n’a pas pu être exportée.",
+      "CLOUD_IMPORT_FAILED": "La bibliothèque n’a pas pu être importée dans le Cloud.",
+      "TRANSACTION_FAILED": "Le Cloud a annulé l’importation, car elle n’a pas pu être terminée en toute sécurité.",
+      "OPERATION_ID_REUSE": "Cette importation ne peut pas être relancée en toute sécurité. Recommencez-la."
+    }
+  },
   "version": "<bold>Version {{version}}</bold> (<italic>b{{build}}</italic>) • fait avec 🖤 par Wave Link",
   "themeSelectionFailed": "La sélection du thème a échoué avec l'erreur : {{error}}",
   "paywallFailed": "L'écran d'achat a échoué avec l'erreur : {{error}}",
   "restoreFailed": "Échec de la réinitialisation des alertes de fonctionnalités. Veuillez réessayer.",
   "restorePurchasesFailed": "La restauration des achats a échoué avec l'erreur : {{error}}"
 }
-

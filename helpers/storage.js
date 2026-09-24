@@ -73,6 +73,87 @@ const getSnippets = async (parentId, includeNestedChildren) => {
   return snippets;
 };
 
+const getAllSnippets = async () => {
+  const allKeys = await AsyncStorage.getAllKeys();
+  const snippetKeys = allKeys.filter(key => key.startsWith(storageKeys.SNIPPET));
+  const keyValues = snippetKeys.length > 0 ? await AsyncStorage.multiGet(snippetKeys) : [];
+  return keyValues.map(([key, value]) => {
+    try {
+      const snippet = JSON.parse(value);
+      if (!snippet || typeof snippet !== 'object') throw new Error('Stored value is not a snippet object.');
+      return snippet;
+    } catch (error) {
+      throw new Error(`Could not read stored snippet '${key}'.`);
+    }
+  });
+};
+
+const recoverInterruptedSnippetImport = async () => {
+  const journalItem = await AsyncStorage.getItem(storageKeys.LOCAL_LIBRARY_IMPORT_JOURNAL);
+  if (!journalItem) return;
+
+  let journal;
+  try {
+    journal = JSON.parse(journalItem);
+  } catch (error) {
+    await AsyncStorage.removeItem(storageKeys.LOCAL_LIBRARY_IMPORT_JOURNAL);
+    return;
+  }
+
+  const oldKeys = Array.isArray(journal.oldKeys) ? journal.oldKeys : [];
+  const newKeys = Array.isArray(journal.newKeys) ? journal.newKeys : [];
+  if (journal.phase === 'new-written' || journal.phase === 'old-removed') {
+    if (oldKeys.length > 0) await AsyncStorage.multiRemove(oldKeys);
+  } else {
+    if (newKeys.length > 0) await AsyncStorage.multiRemove(newKeys);
+  }
+  await AsyncStorage.removeItem(storageKeys.LOCAL_LIBRARY_IMPORT_JOURNAL);
+};
+
+const importSnippets = async (snippets, mode) => {
+  if (!Array.isArray(snippets) || !['merge', 'replace'].includes(mode)) {
+    throw new Error('Invalid local snippet import request.');
+  }
+  const pairs = snippets.map(snippet => {
+    if (!snippet?.id?.startsWith(storageKeys.SNIPPET)) throw new Error('Imported local snippet has an invalid ID.');
+    return [snippet.id, JSON.stringify(snippet)];
+  });
+  const newKeys = pairs.map(([key]) => key);
+
+  if (mode === 'merge') {
+    try {
+      if (pairs.length > 0) await AsyncStorage.multiSet(pairs);
+    } catch (error) {
+      if (newKeys.length > 0) await AsyncStorage.multiRemove(newKeys);
+      throw error;
+    }
+    return;
+  }
+
+  await recoverInterruptedSnippetImport();
+  const allKeys = await AsyncStorage.getAllKeys();
+  const oldKeys = allKeys.filter(key => key.startsWith(storageKeys.SNIPPET));
+  const saveJournal = async (phase) => {
+    await AsyncStorage.setItem(storageKeys.LOCAL_LIBRARY_IMPORT_JOURNAL, JSON.stringify({ phase, oldKeys, newKeys }));
+  };
+
+  try {
+    await saveJournal('prepared');
+    if (pairs.length > 0) await AsyncStorage.multiSet(pairs);
+    const writtenPairs = newKeys.length > 0 ? await AsyncStorage.multiGet(newKeys) : [];
+    if (writtenPairs.some(([key, value], index) => key !== pairs[index][0] || value !== pairs[index][1])) {
+      throw new Error('Imported snippets could not be verified.');
+    }
+    await saveJournal('new-written');
+    if (oldKeys.length > 0) await AsyncStorage.multiRemove(oldKeys);
+    await saveJournal('old-removed');
+    await AsyncStorage.removeItem(storageKeys.LOCAL_LIBRARY_IMPORT_JOURNAL);
+  } catch (error) {
+    try { await recoverInterruptedSnippetImport(); } catch (recoveryError) {}
+    throw error;
+  }
+};
+
 const getSnippetGroups = async () => {
   console.log('storage.js -> getSnippetGroups: Getting snippet groups');
   const allKeys = await AsyncStorage.getAllKeys();
@@ -339,6 +420,9 @@ export default {
   deleteCredentials,
   getAuthorizationToken,
   getSnippets,
+  getAllSnippets,
+  importSnippets,
+  recoverInterruptedSnippetImport,
   getSnippetGroups,
   searchSnippets,
   getSnippet,

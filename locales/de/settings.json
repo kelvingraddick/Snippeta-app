@@ -16,6 +16,7 @@
     "language": "🌐 Sprache",
     "appExtensions": "📱 App-Erweiterungen",
     "notifications": "🔔 Benachrichtigungen",
+    "data": "💾 Daten",
     "inAppPurchase": "🛒 In-App-Kauf",
     "getInTouch": "📝 Kontakt aufnehmen",
     "info": "ℹ️ Informationen"
@@ -49,6 +50,7 @@
     "homeScreenWidget": "Startbildschirm-Widget",
     "systemSettings": "Systemeinstellungen",
     "resetFeatureAlerts": "Funktionshinweise zurücksetzen",
+    "importExport": "Importieren und exportieren",
     "restorePurchases": "Käufe wiederherstellen",
     "manageSubscription": "Abonnement verwalten",
     "leaveReview": "Bewertung hinterlassen",
@@ -76,10 +78,75 @@
     "snippetaProSubscription": "Snippeta Pro-Abonnement",
     "theme": "Theme"
   },
+  "importExport": {
+    "title": "Importieren und exportieren",
+    "description": "Sichere eine ganze Bibliothek oder kopiere sie zwischen Auf dem Gerät und Cloud.",
+    "warning": "Sicherungsdateien enthalten deinen Snippet-Text und sind nicht verschlüsselt. Bewahre sie sicher auf.",
+    "sections": { "export": "Sicherung exportieren", "import": "Sicherung importieren", "copy": "Bibliotheken kopieren" },
+    "sources": { "onDevice": "Auf dem Gerät", "cloud": "Cloud" },
+    "actions": {
+      "exportOnDevice": "Gerätesicherung exportieren",
+      "exportCloud": "Cloud-Sicherung exportieren{{suffix}}",
+      "importBackup": "Sicherungsdatei importieren",
+      "copyOnDeviceToCloud": "Vom Gerät in die Cloud kopieren{{suffix}}",
+      "copyCloudToOnDevice": "Aus der Cloud auf das Gerät kopieren{{suffix}}",
+      "merge": "Mit vorhandener Bibliothek zusammenführen",
+      "replace": "Vorhandene Bibliothek ersetzen",
+      "confirmReplace": "Bibliothek ersetzen",
+      "loginSuffix": " (Anmeldung erforderlich)"
+    },
+    "sheets": {
+      "destinationTitle": "Ziel auswählen",
+      "destinationMessage": "Wohin soll diese Sicherung importiert werden?",
+      "modeTitle": "Importart auswählen",
+      "modeMessage": "{{source}} enthält {{snippetCount}} Snippets, darunter {{groupCount}} Gruppen. {{destination}} enthält derzeit {{existingSnippetCount}} Snippets, darunter {{existingGroupCount}} Gruppen.",
+      "replaceTitle": "Bibliothek in {{destination}} ersetzen?",
+      "replaceMessage": "Dadurch werden {{deleteCount}} vorhandene Snippets aus {{destination}} gelöscht und {{importCount}} Snippets importiert. Dies kann nicht rückgängig gemacht werden."
+    },
+    "messages": {
+      "loginRequired": "Melde dich an, um Cloud-Bibliotheken zu übertragen.",
+      "exportSuccess": "Sicherung erfolgreich exportiert",
+      "importSuccess": "{{count}} Snippets in {{destination}} importiert"
+    },
+    "errors": {
+      "UNKNOWN": "Der Bibliotheksvorgang ist fehlgeschlagen. Versuche es erneut.",
+      "INVALID_JSON": "Diese Datei enthält kein gültiges JSON.",
+      "INVALID_LIBRARY": "Dies ist keine gültige Snippeta-Sicherung.",
+      "INVALID_FORMAT": "Diese Datei ist keine Snippeta-Sicherung.",
+      "INVALID_SOURCE": "Diese Sicherung enthält eine ungültige Quelle.",
+      "INVALID_EXPORTED_AT": "Diese Sicherung enthält ein ungültiges Exportdatum.",
+      "INVALID_APP_VERSION": "Diese Sicherung enthält eine ungültige App-Version.",
+      "INVALID_SNIPPETS": "Diese Sicherung enthält eine ungültige Snippet-Liste.",
+      "UNSUPPORTED_VERSION": "Diese Sicherung wurde mit einer nicht unterstützten Snippeta-Version erstellt.",
+      "PAYLOAD_TOO_LARGE": "Diese Sicherung überschreitet das Limit von 10 MB.",
+      "DUPLICATE_SNIPPET_ID": "Diese Sicherung enthält doppelte Snippet-IDs.",
+      "MISSING_PARENT": "In dieser Sicherung fehlt eine referenzierte Gruppe.",
+      "PARENT_NOT_GROUP": "Diese Sicherung enthält eine ungültige Gruppenbeziehung.",
+      "HIERARCHY_CYCLE": "Diese Sicherung enthält eine zirkuläre Gruppenbeziehung.",
+      "INVALID_SNIPPET": "Diese Sicherung enthält ein ungültiges Snippet.",
+      "INVALID_SNIPPET_ID": "Diese Sicherung enthält eine ungültige Snippet-ID.",
+      "INVALID_PARENT_ID": "Diese Sicherung enthält eine ungültige Gruppen-ID.",
+      "INVALID_SNIPPET_TYPE": "Diese Sicherung enthält einen ungültigen Snippet-Typ.",
+      "INVALID_TITLE": "Diese Sicherung enthält einen ungültigen Titel.",
+      "INVALID_CONTENT": "Diese Sicherung enthält ungültigen Snippet-Text.",
+      "INVALID_COLOR": "Diese Sicherung enthält eine ungültige Farbe.",
+      "INVALID_ORDER": "Diese Sicherung enthält eine ungültige Reihenfolge.",
+      "INVALID_TIME": "Diese Sicherung enthält ein ungültiges Datum.",
+      "FILE_EXPORT_FAILED": "Die Sicherungsdatei konnte nicht gespeichert werden.",
+      "FILE_IMPORT_FAILED": "Die ausgewählte Sicherungsdatei konnte nicht geöffnet werden.",
+      "AUTHENTICATION_FAILED": "Deine Cloud-Anmeldung ist nicht mehr gültig. Melde dich erneut an und versuche es noch einmal.",
+      "TIMEOUT": "Die Cloud-Anfrage hat das Zeitlimit überschritten. Versuche es erneut.",
+      "CLOUD_UNAVAILABLE": "Snippeta Cloud ist nicht erreichbar. Versuche es erneut.",
+      "CLOUD_RESPONSE_INVALID": "Snippeta Cloud hat eine ungültige Antwort gesendet.",
+      "CLOUD_EXPORT_FAILED": "Die Cloud-Bibliothek konnte nicht exportiert werden.",
+      "CLOUD_IMPORT_FAILED": "Die Bibliothek konnte nicht in die Cloud importiert werden.",
+      "TRANSACTION_FAILED": "Die Cloud hat den Import zurückgesetzt, weil er nicht sicher abgeschlossen werden konnte.",
+      "OPERATION_ID_REUSE": "Dieser Cloud-Import konnte nicht sicher wiederholt werden. Starte ihn erneut."
+    }
+  },
   "version": "<bold>Version {{version}}</bold> (<italic>b{{build}}</italic>) • gemacht mit 🖤 von Wave Link",
   "themeSelectionFailed": "Theme-Auswahl fehlgeschlagen mit Fehler: {{error}}",
   "paywallFailed": "Kaufbildschirm fehlgeschlagen mit Fehler: {{error}}",
   "restoreFailed": "Zurücksetzen der Funktionshinweise fehlgeschlagen. Bitte versuchen Sie es erneut.",
   "restorePurchasesFailed": "Wiederherstellen der Käufe fehlgeschlagen mit Fehler: {{error}}"
 }
-

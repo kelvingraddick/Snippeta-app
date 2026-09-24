@@ -232,7 +232,7 @@ const SnippetsScreen = ({ route, navigation }) => {
   };
 
   const onSettingsTapped = async () => {
-    navigation.navigate('Settings');
+    navigation.navigate('Settings', { callbacks: callbacks.concat(getSnippets) });
   };
 
   const onEditTapped = async () => {

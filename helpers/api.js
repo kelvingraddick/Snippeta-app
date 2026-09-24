@@ -1,4 +1,22 @@
 import validator from "./validator";
+import { appSettings } from "../constants/appSettings";
+
+const fetchWithTimeout = async (url, options = {}, timeoutMilliseconds = 30000) => {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMilliseconds);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } catch (error) {
+    if (error?.name === 'AbortError') {
+      const timeoutError = new Error('The request timed out.');
+      timeoutError.code = 'TIMEOUT';
+      throw timeoutError;
+    }
+    throw error;
+  } finally {
+    clearTimeout(timeoutId);
+  }
+};
 
 const register = async (user) => {
   console.log(`api.js -> register: Attempt to request register with email address ${user?.email_address}.`);
@@ -144,6 +162,28 @@ const moveSnippet = async (snippet, option, groupId, authorizationToken) => {
   return null;
 }
 
+const exportLibrary = async (authorizationToken) => {
+  return await fetchWithTimeout('https://www.snippeta.com/api/snippets/export.php', {
+    method: 'GET',
+    headers: {
+      'Authorization': `Basic ${authorizationToken}`,
+      'Content-Type': 'application/json',
+      'X-Snippeta-App-Version': appSettings.VERSION_NUMBER,
+    },
+  });
+};
+
+const importLibrary = async (operationId, mode, library, authorizationToken) => {
+  return await fetchWithTimeout('https://www.snippeta.com/api/snippets/import.php', {
+    method: 'POST',
+    headers: {
+      'Authorization': `Basic ${authorizationToken}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ operation_id: operationId, mode, library }),
+  }, 60000);
+};
+
 export default {
   register,
   login,
@@ -156,4 +196,6 @@ export default {
   saveSnippet,
   deleteSnippet,
   moveSnippet,
+  exportLibrary,
+  importLibrary,
 };
