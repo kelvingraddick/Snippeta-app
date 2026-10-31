@@ -1,6 +1,6 @@
 import React, { useContext } from 'react';
-import { Dimensions, Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation, Trans } from 'react-i18next';
 import { ApplicationContext } from '../ApplicationContext';
 
@@ -16,8 +16,9 @@ const WidgetScreen = ({ navigation }) => {
   };
 
   return (
-    <ScrollView style={[styles.container, { backgroundColor: themer.getColor('background1') }]}>
-      <View style={[styles.headerView, { backgroundColor: themer.getColor('screenHeader1.background'), paddingTop: Platform.OS === 'ios' ? 60 : (safeAreaInsets.top + 17.5) } ]}>
+    <SafeAreaView edges={['left', 'right', 'bottom']} style={[styles.container, { backgroundColor: themer.getColor('background1') }]}>
+      <ScrollView style={styles.container} keyboardShouldPersistTaps="handled">
+      <View style={[styles.headerView, { backgroundColor: themer.getColor('screenHeader1.background'), paddingTop: safeAreaInsets.top + 17.5 } ]}>
         <View style={styles.titleView}>
           <Pressable onPress={onBackTapped} hitSlop={20}>
             <Image source={require('../assets/images/back-arrow.png')} style={styles.backIcon} tintColor={themer.getColor('screenHeader1.foreground')} />
@@ -49,6 +50,7 @@ const WidgetScreen = ({ navigation }) => {
         <Text style={[styles.featureText, { color: themer.getColor('content2.foreground'), textAlign: 'center', fontStyle: 'italic', opacity: 0.50, marginTop: 10 }]}>{t('widget:install.note')}</Text>
       </View>
     </ScrollView>
+    </SafeAreaView>
   );
 };
 
@@ -66,6 +68,9 @@ const styles = StyleSheet.create({
     marginBottom: 20
   },
   title: {
+    flex: 1,
+    textAlign: 'center',
+    marginHorizontal: 10,
     fontSize: 20,
     fontWeight: 'bold',
   },
@@ -80,10 +85,13 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   previewImage: {
-    width: Dimensions.get('window').width,
-    height: Dimensions.get('window').width,
+    width: '100%',
+    height: undefined, // Override the bundled image's intrinsic height before applying aspectRatio.
+    maxWidth: 500,
+    maxHeight: 500,
+    aspectRatio: 1,
     alignSelf: 'center',
-    resizeMode: 'cover',
+    resizeMode: 'contain',
   },
   contentView: {
     padding: 20,

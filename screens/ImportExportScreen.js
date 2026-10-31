@@ -1,6 +1,6 @@
 import React, { useContext, useState } from 'react';
-import { ActivityIndicator, Image, Platform, Pressable, SectionList, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { ActivityIndicator, Image, Pressable, SectionList, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFancyActionSheet } from 'react-native-fancy-action-sheet';
 import { useTranslation } from 'react-i18next';
 import { ApplicationContext } from '../ApplicationContext';
@@ -236,8 +236,8 @@ const ImportExportScreen = ({ route, navigation }) => {
   ];
 
   return (
-    <View style={[styles.container, { backgroundColor: themer.getColor('background1') }]}> 
-      <View style={[styles.headerView, { backgroundColor: themer.getColor('screenHeader1.background'), paddingTop: Platform.OS === 'ios' ? 60 : (safeAreaInsets.top + 17.5) }]}> 
+    <SafeAreaView edges={['left', 'right']} style={[styles.container, { backgroundColor: themer.getColor('background1') }]}>
+      <View style={[styles.headerView, { backgroundColor: themer.getColor('screenHeader1.background'), paddingTop: safeAreaInsets.top + 17.5 }]}>
         <View style={styles.titleView}>
           <Pressable onPress={() => navigation.goBack()} hitSlop={20} disabled={isLoading}>
             <Image source={require('../assets/images/back-arrow.png')} style={styles.backIcon} tintColor={themer.getColor('screenHeader1.foreground')} />
@@ -249,6 +249,7 @@ const ImportExportScreen = ({ route, navigation }) => {
       </View>
       <SectionList
         style={styles.list}
+        contentContainerStyle={[styles.listContent, { paddingBottom: 20 + safeAreaInsets.bottom }]}
         sections={sections}
         keyExtractor={(item, index) => `${item.label}-${index}`}
         stickySectionHeadersEnabled={false}
@@ -259,7 +260,7 @@ const ImportExportScreen = ({ route, navigation }) => {
         ListFooterComponent={<View style={styles.listFooter} />}
       />
       {isLoading && <View style={styles.loadingView}><ActivityIndicator size='large' color='#ffffff' /></View>}
-    </View>
+    </SafeAreaView>
   );
 };
 
@@ -267,11 +268,12 @@ const styles = StyleSheet.create({
   container: { flex: 1 },
   headerView: { paddingHorizontal: 20, paddingBottom: 18 },
   titleView: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 },
-  title: { fontSize: 20, fontWeight: 'bold' },
+  title: { flex: 1, textAlign: 'center', marginHorizontal: 10, fontSize: 20, fontWeight: 'bold' },
   backIcon: { height: 25, width: 25, marginTop: 2 },
   placeholderIcon: { height: 25, width: 25, marginTop: 2 },
   description: { fontSize: 15, textAlign: 'center' },
-  list: { flex: 1, padding: 20 },
+  list: { flex: 1 },
+  listContent: { padding: 20 },
   warning: { fontSize: 14, lineHeight: 20, marginBottom: 24, opacity: 0.8 },
   sectionHeader: { fontSize: 17, fontWeight: 'bold', marginBottom: 15 },
   sectionFooter: { height: 20 },

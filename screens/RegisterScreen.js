@@ -1,6 +1,6 @@
 import React, { useContext, useState } from 'react';
 import { Image, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import { useTranslation } from 'react-i18next';
 import { ApplicationContext } from '../ApplicationContext';
@@ -77,8 +77,8 @@ const RegisterScreen = ({ navigation }) => {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: themer.getColor('background1') }]}>
-      <View style={[styles.headerView, { backgroundColor: themer.getColor('screenHeader1.background'), paddingTop: Platform.OS === 'ios' ? 60 : (safeAreaInsets.top + 17.5) } ]}>
+    <SafeAreaView edges={['left', 'right', 'bottom']} style={[styles.container, { backgroundColor: themer.getColor('background1') }]}>
+      <View style={[styles.headerView, { backgroundColor: themer.getColor('screenHeader1.background'), paddingTop: safeAreaInsets.top + 17.5 } ]}>
         <View style={styles.titleView}>
           <Pressable onPress={onBackTapped} hitSlop={20}>
             <Image source={require('../assets/images/back-arrow.png')} style={styles.backIcon} tintColor={themer.getColor('screenHeader1.foreground')} />
@@ -115,7 +115,7 @@ const RegisterScreen = ({ navigation }) => {
         </View>
         <ActionButton iconImageSource={require('../assets/images/list-icon.png')} text={t('common:buttons.register')} foregroundColor={themer.getColor('button3.foreground')} backgroundColor={themer.getColor('button3.background')} disabled={isLoading} onTapped={() => onRegisterTapped()} />
       </KeyboardAwareScrollView>
-    </View>
+    </SafeAreaView>
   );
 };
 
@@ -133,6 +133,9 @@ const styles = StyleSheet.create({
     marginBottom: 20
   },
   title: {
+    flex: 1,
+    textAlign: 'center',
+    marginHorizontal: 10,
     fontSize: 20,
     fontWeight: 'bold',
   },
@@ -147,7 +150,7 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   formView: {
-    flex: 1,
+    flexGrow: 1,
     padding: 20,
   },
   inputsView: {

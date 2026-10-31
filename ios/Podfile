@@ -41,6 +41,40 @@ target 'Snippeta' do
       # :ccache_enabled => true
     )
 
+    # Xcode 27.1 rejects pod/resource targets below its supported iOS minimum.
+    # Preserve newer pod requirements and the app's own deployment target.
+    installer.pods_project.targets.each do |pod_target|
+      pod_target.build_configurations.each do |build_config|
+        deployment_target = build_config.build_settings['IPHONEOS_DEPLOYMENT_TARGET']
+        if deployment_target && Gem::Version.new(deployment_target) < Gem::Version.new('15.1')
+          build_config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.1'
+        end
+      end
+    end
+
+    # Swift in Xcode 27 synthesizes an initializer that conflicts with
+    # RevenueCat 5.34.0's extension initializer. Keep its existing designated
+    # initializer in the struct so synthesis is suppressed, without changing it.
+    paywall_color = File.join(installer.sandbox.root, 'RevenueCat', 'Sources', 'Paywalls', 'PaywallColor.swift')
+    if File.exist?(paywall_color)
+      content = File.read(paywall_color)
+      initializer = <<~SWIFT.lines.map { |line| line.strip.empty? ? line : "    #{line}" }.join
+        /// "Designated" initializer
+        private init(stringRepresentation: String, underlyingColor: (any Sendable)?) {
+            self.stringRepresentation = stringRepresentation
+            self._underlyingColor = underlyingColor
+        }
+      SWIFT
+      struct_end = "\n}\n\n// MARK: - Public constructors"
+      if content.include?(initializer) && content.include?(struct_end) && content.index(initializer) > content.index(struct_end)
+        patched = content.sub(initializer, '').sub(struct_end, "\n#{initializer}#{struct_end}")
+        if patched != content
+          File.chmod(0644, paywall_color)
+          File.write(paywall_color, patched)
+        end
+      end
+    end
+
     # fmt 11.0.2's consteval path does not compile with Apple Clang 21
     # (Xcode 26). Disable that compile-time path until React Native ships a
     # compatible fmt version.

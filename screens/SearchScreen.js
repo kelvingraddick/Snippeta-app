@@ -1,6 +1,6 @@
 import React, { useContext, useState } from 'react';
-import { Dimensions, Image, Platform, Pressable, SectionList, StyleSheet, Text, TextInput, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useWindowDimensions, Image, Platform, Pressable, SectionList, StyleSheet, Text, TextInput, View } from 'react-native';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import Clipboard from '@react-native-clipboard/clipboard';
 import { useFancyActionSheet } from 'react-native-fancy-action-sheet';
 import SkeletonPlaceholder from 'react-native-skeleton-placeholder';
@@ -23,6 +23,8 @@ const SearchScreen = ({ route, navigation }) => {
   const { themer, user, isUserLoading } = useContext(ApplicationContext);
 
   const safeAreaInsets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
+  const placeholderWidth = Math.max(0, width - safeAreaInsets.left - safeAreaInsets.right - 40);
 
   const [isLoading, setIsLoading] = useState(false);
   const [query, setQuery] = useState("");
@@ -124,8 +126,8 @@ const SearchScreen = ({ route, navigation }) => {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: themer.getColor('background1') }]}>
-      <View style={[styles.headerView, { backgroundColor: themer.getColor('screenHeader1.background'), paddingTop: Platform.OS === 'ios' ? 60 : (safeAreaInsets.top + 17.5) } ]}>
+    <SafeAreaView edges={['left', 'right']} style={[styles.container, { backgroundColor: themer.getColor('background1') }]}>
+      <View style={[styles.headerView, { backgroundColor: themer.getColor('screenHeader1.background'), paddingTop: safeAreaInsets.top + 17.5 } ]}>
         <View style={styles.titleView}>
           <Pressable onPress={onBackTapped} hitSlop={20}>
             <Image source={require('../assets/images/back-arrow.png')} style={styles.backIcon} tintColor={themer.getColor('screenHeader1.foreground')} />
@@ -141,7 +143,7 @@ const SearchScreen = ({ route, navigation }) => {
         <View style={styles.placeholderView}>
           {[0, 1, 2, 3, 4, 5].map(x => (
             <SkeletonPlaceholder key={x} borderRadius={10} speed={200}>
-              <SkeletonPlaceholder.Item height={100} width={Dimensions.get('window').width - 40 } marginBottom={16} marginHorizontal={20} />
+              <SkeletonPlaceholder.Item height={100} width={placeholderWidth } marginBottom={16} marginHorizontal={20} />
             </SkeletonPlaceholder>
           ))}
         </View>
@@ -149,6 +151,7 @@ const SearchScreen = ({ route, navigation }) => {
       { (!isLoading && !isUserLoading) && 
         <SectionList
           style={styles.snippetsList}
+          contentContainerStyle={[styles.snippetsListContent, { paddingBottom: 20 + safeAreaInsets.bottom }]}
           sections={snippetSections}
           keyExtractor={(item, index) => item + index}
           stickySectionHeadersEnabled={false}
@@ -163,7 +166,7 @@ const SearchScreen = ({ route, navigation }) => {
           ListFooterComponent={() => <View style={{ height: 50 }}></View>}
         />
       }
-    </View>
+    </SafeAreaView>
   );
 };
 
@@ -213,6 +216,9 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
   },
   snippetsList: {
+    flex: 1,
+  },
+  snippetsListContent: {
     padding: 20
   },
   sectionHeaderView: {

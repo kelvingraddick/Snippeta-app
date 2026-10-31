@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useState } from 'react';
 import { ActivityIndicator, Image, Linking, Platform, Pressable, SectionList, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFancyActionSheet } from 'react-native-fancy-action-sheet';
 import RevenueCatUI, { PAYWALL_RESULT } from "react-native-purchases-ui";
 import ReactNativeHapticFeedback from "react-native-haptic-feedback";
@@ -404,8 +404,8 @@ const SettingsScreen = ({ route, navigation }) => {
   }
 
   return (
-    <View style={[styles.container, { backgroundColor: themer.getColor('background1') }]}>
-      <View style={[styles.headerView, { backgroundColor: themer.getColor('screenHeader1.background'), paddingTop: Platform.OS === 'ios' ? 60 : (safeAreaInsets.top + 17.5) } ]}>
+    <SafeAreaView edges={['left', 'right']} style={[styles.container, { backgroundColor: themer.getColor('background1') }]}>
+      <View style={[styles.headerView, { backgroundColor: themer.getColor('screenHeader1.background'), paddingTop: safeAreaInsets.top + 17.5 } ]}>
         <View style={styles.titleView}>
           <Pressable onPress={onBackTapped} disabled={isLoading} hitSlop={20}>
             <Image source={require('../assets/images/back-arrow.png')} style={styles.backIcon} tintColor={themer.getColor('screenHeader1.foreground')} />
@@ -436,6 +436,7 @@ const SettingsScreen = ({ route, navigation }) => {
       </View>
       <SectionList
         style={styles.settingsList}
+        contentContainerStyle={[styles.settingsListContent, { paddingBottom: 20 + safeAreaInsets.bottom }]}
         sections={settingSections}
         keyExtractor={(item, index) => index}
         stickySectionHeadersEnabled={false}
@@ -471,7 +472,7 @@ const SettingsScreen = ({ route, navigation }) => {
           <ActivityIndicator size="large" color={colors.white} />
         </View>
       }
-    </View>
+    </SafeAreaView>
   );
 };
 
@@ -493,6 +494,9 @@ const styles = StyleSheet.create({
     marginBottom: 10
   },
   title: {
+    flex: 1,
+    textAlign: 'center',
+    marginHorizontal: 10,
     fontSize: 20,
     fontWeight: 'bold',
   },
@@ -532,6 +536,8 @@ const styles = StyleSheet.create({
   },
   settingsList: {
     flex: 1,
+  },
+  settingsListContent: {
     padding: 20,
   },
   sectionHeaderView: {

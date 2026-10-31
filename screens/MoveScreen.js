@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useState } from 'react';
-import { ActivityIndicator, Image, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { ApplicationContext } from '../ApplicationContext';
 import { moveSnippetOptions } from '../constants/moveSnippetOptions';
@@ -187,8 +187,8 @@ const MoveScreen = ({ route, navigation }) => {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: themer.getColor('background1') }]}>
-      <View style={[styles.headerView, { backgroundColor: themer.getColor('screenHeader1.background'), paddingTop: Platform.OS === 'ios' ? 60 : (safeAreaInsets.top + 17.5) } ]}>
+    <SafeAreaView edges={['left', 'right']} style={[styles.container, { backgroundColor: themer.getColor('background1') }]}>
+      <View style={[styles.headerView, { backgroundColor: themer.getColor('screenHeader1.background'), paddingTop: safeAreaInsets.top + 17.5 } ]}>
         <View style={styles.titleView}>
           <Pressable onPress={onBackTapped} hitSlop={20} disabled={isLoading}>
             <Image source={require('../assets/images/back-arrow.png')} style={styles.backIcon} tintColor={themer.getColor('screenHeader1.foreground')} />
@@ -209,7 +209,7 @@ const MoveScreen = ({ route, navigation }) => {
         </View>
       }
       {(!isLoading && !isUserLoading && groups.length > 0) &&
-        <ScrollView style={styles.groupList} contentContainerStyle={styles.groupListContent} keyboardShouldPersistTaps={'handled'}>
+        <ScrollView style={styles.groupList} contentContainerStyle={[styles.groupListContent, { paddingBottom: 40 + safeAreaInsets.bottom }]} keyboardShouldPersistTaps={'handled'}>
           {groups.map(group => {
             const rowMarginLeft = (group.listDepth ?? 0) * 12;
             return (
@@ -224,7 +224,7 @@ const MoveScreen = ({ route, navigation }) => {
           )})}
         </ScrollView>
       }
-    </View>
+    </SafeAreaView>
   );
 };
 
@@ -276,9 +276,10 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   groupList: {
-    padding: 20,
+    flex: 1,
   },
   groupListContent: {
+    padding: 20,
     paddingBottom: 40,
   },
   groupRow: {

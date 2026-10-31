@@ -1,6 +1,7 @@
 import React, { useContext, useState } from 'react';
 import { Image, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import { useTranslation } from 'react-i18next';
 import { ApplicationContext } from '../ApplicationContext';
 import banner from '../helpers/banner';
@@ -52,8 +53,8 @@ const LoginScreen = ({ navigation }) => {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: themer.getColor('background1') }]}>
-      <View style={[styles.headerView, { backgroundColor: themer.getColor('screenHeader1.background'), paddingTop: Platform.OS === 'ios' ? 60 : (safeAreaInsets.top + 17.5) } ]}>
+    <SafeAreaView edges={['left', 'right', 'bottom']} style={[styles.container, { backgroundColor: themer.getColor('background1') }]}>
+      <View style={[styles.headerView, { backgroundColor: themer.getColor('screenHeader1.background'), paddingTop: safeAreaInsets.top + 17.5 } ]}>
         <View style={styles.titleView}>
           <Pressable onPress={onBackTapped} hitSlop={20}>
             <Image source={require('../assets/images/back-arrow.png')} style={styles.backIcon} tintColor={themer.getColor('screenHeader1.foreground')} />
@@ -62,7 +63,7 @@ const LoginScreen = ({ navigation }) => {
           <View style={styles.placeholderIcon} />
         </View>
       </View>
-      <View style={styles.formView}>
+      <KeyboardAwareScrollView contentContainerStyle={styles.formView} keyboardShouldPersistTaps="handled">
         <View style={styles.inputsView}>
           <View style={[styles.inputView, { backgroundColor: themer.getColor('textInput1.background') }]}>
             <TextInput style={[styles.input, { color: themer.getColor('textInput1.foreground') }]} placeholder={t('common:placeholders.emailOrPhone')} placeholderTextColor={themer.getPlaceholderTextColor('textInput1.foreground')} maxLength={50} keyboardType='email-address' textContentType='username' autoCapitalize='none' onChangeText={onEmailOrPhoneChangeText} />
@@ -73,8 +74,8 @@ const LoginScreen = ({ navigation }) => {
         </View>
         <ActionButton iconImageSource={require('../assets/images/user.png')} text={t('common:buttons.login')} foregroundColor={themer.getColor('button2.foreground')} backgroundColor={themer.getColor('button2.background')} disabled={isLoading} onTapped={() => onLoginTapped()} />
         <ActionButton iconImageSource={require('../assets/images/gear-gray.png')} text={t('common:buttons.forgotPassword')} foregroundColor={themer.getColor('button4.foreground')} backgroundColor={themer.getColor('button4.background')} onTapped={() => onForgotPasswordTapped()} />
-      </View>
-    </View>
+      </KeyboardAwareScrollView>
+    </SafeAreaView>
   );
 };
 
@@ -92,6 +93,9 @@ const styles = StyleSheet.create({
     marginBottom: 20
   },
   title: {
+    flex: 1,
+    textAlign: 'center',
+    marginHorizontal: 10,
     fontSize: 20,
     fontWeight: 'bold',
   },
@@ -106,7 +110,7 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   formView: {
-    flex: 1,
+    flexGrow: 1,
     padding: 20,
   },
   inputsView: {

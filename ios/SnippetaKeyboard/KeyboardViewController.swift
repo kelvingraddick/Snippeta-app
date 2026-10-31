@@ -24,12 +24,19 @@ class KeyboardViewController: UIInputViewController {
   var spaceButton: UIButton!
   var deleteButton: UIButton!
   var settingsButton: UIButton!
+  var footerHeightConstraint: NSLayoutConstraint!
   
   override func viewDidLoad() {
     super.viewDidLoad()
     
     loadAllSnippets()
     setupUI()
+  }
+
+  override func viewWillLayoutSubviews() {
+    super.viewWillLayoutSubviews()
+    footerBar.isHidden = !needsInputModeSwitchKey
+    footerHeightConstraint.constant = needsInputModeSwitchKey ? 50 : 0
   }
   
   func loadAllSnippets() {
@@ -104,14 +111,14 @@ class KeyboardViewController: UIInputViewController {
     deleteButton.contentEdgeInsets = UIEdgeInsets(top: 10, left: 2, bottom: 10, right: 5)
     navBar.addSubview(deleteButton)
     
-    // Create footer bar (iPad only)
+    // The host decides whether this keyboard needs its own input-mode switch.
     footerBar = UIView()
     footerBar.translatesAutoresizingMaskIntoConstraints = false
     footerBar.backgroundColor = .systemGray5
-    footerBar.isHidden = !isIPad()
+    footerBar.isHidden = !needsInputModeSwitchKey
     view.addSubview(footerBar)
     
-    // Create Keyboard Switch button in footer (iPad only)
+    // Create Keyboard Switch button in footer
     keyboardSwitchButton = UIButton(type: .system)
     keyboardSwitchButton.setImage(UIImage(systemName: "globe"), for: .normal)
     keyboardSwitchButton.tintColor = .darkGray
@@ -130,6 +137,10 @@ class KeyboardViewController: UIInputViewController {
     tableView.contentInset = UIEdgeInsets(top: 0, left: 0, bottom: 150, right: 0)
     tableView.register(SnippetCell.self, forCellReuseIdentifier: "Cell")
     view.addSubview(tableView)
+
+    footerHeightConstraint = footerBar.heightAnchor.constraint(equalToConstant: needsInputModeSwitchKey ? 50 : 0)
+    let preferredTableHeight = tableView.heightAnchor.constraint(equalToConstant: 300)
+    preferredTableHeight.priority = .defaultHigh
     
     // Constrain the nav bar and subviews
     NSLayoutConstraint.activate([
@@ -144,11 +155,11 @@ class KeyboardViewController: UIInputViewController {
       //settingsButton.centerYAnchor.constraint(equalTo: navBar.centerYAnchor),
       
       // Back button on the left
-      backButton.leadingAnchor.constraint(equalTo: navBar.leadingAnchor, constant: 5),
+      backButton.leadingAnchor.constraint(equalTo: navBar.safeAreaLayoutGuide.leadingAnchor, constant: 5),
       backButton.centerYAnchor.constraint(equalTo: navBar.centerYAnchor),
       
       // Delete button on the right
-      deleteButton.trailingAnchor.constraint(equalTo: navBar.trailingAnchor, constant: 0),
+      deleteButton.trailingAnchor.constraint(equalTo: navBar.safeAreaLayoutGuide.trailingAnchor, constant: 0),
       deleteButton.centerYAnchor.constraint(equalTo: navBar.centerYAnchor),
       
       // Space button on the right
@@ -156,25 +167,27 @@ class KeyboardViewController: UIInputViewController {
       spaceButton.centerYAnchor.constraint(equalTo: navBar.centerYAnchor),
       
       // Title label in the center
-      titleLabel.centerXAnchor.constraint(equalTo: navBar.centerXAnchor),
+      titleLabel.centerXAnchor.constraint(equalTo: navBar.safeAreaLayoutGuide.centerXAnchor),
       titleLabel.centerYAnchor.constraint(equalTo: navBar.centerYAnchor),
+      titleLabel.leadingAnchor.constraint(greaterThanOrEqualTo: backButton.trailingAnchor, constant: 8),
+      titleLabel.trailingAnchor.constraint(lessThanOrEqualTo: spaceButton.leadingAnchor, constant: -8),
       
       // Table view
       tableView.topAnchor.constraint(equalTo: navBar.bottomAnchor),
       tableView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
       tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-      tableView.heightAnchor.constraint(equalToConstant: 300),
-      tableView.bottomAnchor.constraint(equalTo: isIPad() ? footerBar.topAnchor : view.bottomAnchor),
+      preferredTableHeight,
+      tableView.bottomAnchor.constraint(equalTo: footerBar.topAnchor),
       
-      // Footer bar below table view (iPad only)
+      // Footer bar collapses when the host provides the input-mode switch.
       footerBar.topAnchor.constraint(equalTo: tableView.bottomAnchor),
       footerBar.leadingAnchor.constraint(equalTo: view.leadingAnchor),
       footerBar.trailingAnchor.constraint(equalTo: view.trailingAnchor),
       footerBar.bottomAnchor.constraint(equalTo: view.bottomAnchor),
-      footerBar.heightAnchor.constraint(equalToConstant: 50),
+      footerHeightConstraint,
       
       // Keyboard switch button in footer left-aligned
-      keyboardSwitchButton.leadingAnchor.constraint(equalTo: footerBar.leadingAnchor, constant: 15),
+      keyboardSwitchButton.leadingAnchor.constraint(equalTo: footerBar.safeAreaLayoutGuide.leadingAnchor, constant: 15),
       keyboardSwitchButton.centerYAnchor.constraint(equalTo: footerBar.centerYAnchor)
     ])
   }
@@ -250,10 +263,6 @@ class KeyboardViewController: UIInputViewController {
   
   @objc func didTapKeyboardSwitch() {
     advanceToNextInputMode()
-  }
-  
-  private func isIPad() -> Bool {
-    return UIDevice.current.userInterfaceIdiom == .pad
   }
   
   func insertText(_ text: String) {

@@ -1,6 +1,6 @@
 import React, { useContext, useRef, useState } from 'react';
 import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import { useFancyActionSheet } from 'react-native-fancy-action-sheet';
 import { useTranslation } from 'react-i18next';
@@ -215,8 +215,9 @@ const SnippetScreen = ({ route, navigation }) => {
   };
 
   return (
-      <KeyboardAwareScrollView style={[styles.container, { backgroundColor: themer.getColor('background2') }]} keyboardShouldPersistTaps={'handled'}>
-        <View style={[styles.headerView, { backgroundColor: themer.getColor('screenHeader1.background'), paddingTop: Platform.OS === 'ios' ? 60 : (safeAreaInsets.top + 17.5) } ]}>
+      <SafeAreaView edges={['left', 'right', 'bottom']} style={[styles.container, { backgroundColor: themer.getColor('background2') }]}>
+      <KeyboardAwareScrollView style={styles.container} keyboardShouldPersistTaps="handled">
+        <View style={[styles.headerView, { backgroundColor: themer.getColor('screenHeader1.background'), paddingTop: safeAreaInsets.top + 17.5 } ]}>
           <View style={styles.titleView}>
             <Pressable onPress={onBackTapped} hitSlop={20}>
               <Image source={require('../assets/images/back-arrow.png')} style={styles.backIcon} tintColor={themer.getColor('screenHeader1.foreground')} />
@@ -239,6 +240,7 @@ const SnippetScreen = ({ route, navigation }) => {
           <TextInput style={[styles.contentInput, { color: themer.getColor('textArea1.foreground') }]} placeholder={t('snippets:edit.contentPlaceholder', { text: snippet.type == snippetTypes.SINGLE ? t('snippets:edit.contentSnippet') : (snippet.parent_id ? t('snippets:edit.contentSubGroup') : t('snippets:edit.contentGroup')) })} placeholderTextColor={themer.getPlaceholderTextColor('textArea1.foreground')} multiline scrollEnabled={false} maxLength={snippetLimits.CONTENT_MAX_LENGTH} onChangeText={onContentChangeText} onSelectionChange={onContentSelectionChange}>{snippet.content}</TextInput>
         </View>
       </KeyboardAwareScrollView>
+    </SafeAreaView>
   );
 };
 
@@ -257,6 +259,9 @@ const styles = StyleSheet.create({
     marginBottom: 20
   },
   title: {
+    flex: 1,
+    textAlign: 'center',
+    marginHorizontal: 10,
     fontSize: 20,
     fontWeight: 'bold',
   },
@@ -271,8 +276,9 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   buttonsView: {
-    flex: 1,
     flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 10,
     justifyContent: 'space-between',
     marginBottom: 10,
   },

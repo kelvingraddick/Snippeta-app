@@ -8,7 +8,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ActionSheetProvider } from '@expo/react-native-action-sheet';
 import { FancyActionSheetProvider } from 'react-native-fancy-action-sheet';
 import { I18nextProvider } from 'react-i18next';
-import FlashMessage from "react-native-flash-message";
+import SafeAreaFlashMessage from './components/SafeAreaFlashMessage';
 import Clipboard from '@react-native-clipboard/clipboard';
 import Rate from 'react-native-rate';
 import * as Sentry from '@sentry/react-native';
@@ -101,6 +101,7 @@ export default Sentry.wrap(function App() {
   const themer = useThemer(Object.keys(themes)[0], appearanceModes.SYSTEM);
   const themePreviewStatusIntervalId = useRef();
   const routeNameRef = useRef();
+  const pendingDeepLinkUrl = useRef(null);
 
   useEffect(() => {
     console.log('\n\n\nApp.js -> useEffect: STARTING APP');
@@ -246,6 +247,13 @@ export default Sentry.wrap(function App() {
   }
 
   const handleDeepLink = async (event) => {
+    if (!event?.url) {
+      return;
+    }
+    if (!navigationRef.isReady()) {
+      pendingDeepLinkUrl.current = event.url;
+      return;
+    }
     console.log('App.js -> handleDeepLink: Handling deep link', event?.url);
     await analytics.logEvent('deep_linked', { url: event?.url });
     const url = event.url;
@@ -537,13 +545,21 @@ export default Sentry.wrap(function App() {
 
   return (
     <I18nextProvider i18n={i18nInstance}>
+      <SafeAreaProvider>
       <Sentry.TouchEventBoundary>
         <ApplicationContext.Provider value={{...state, themer, onSnippetChanged, updateThemer, startThemePreview, endThemePreview, updateAppearanceMode, loginWithCredentials, logout, updateEntitlements, refreshFeatureAlerts}}>
           <ActionSheetProvider>
             <FancyActionSheetProvider>
               <NavigationContainer 
                 ref={navigationRef}
-                onReady={() => { routeNameRef.current = navigationRef.current.getCurrentRoute().name; }}
+                onReady={() => {
+                  routeNameRef.current = navigationRef.current.getCurrentRoute().name;
+                  const url = pendingDeepLinkUrl.current;
+                  pendingDeepLinkUrl.current = null;
+                  if (url) {
+                    handleDeepLink({ url });
+                  }
+                }}
                 onStateChange={async () => {
                   const previousRouteName = routeNameRef.current;
                   const currentRouteName = navigationRef.current.getCurrentRoute().name;
@@ -553,7 +569,7 @@ export default Sentry.wrap(function App() {
                   routeNameRef.current = currentRouteName;
                 }}
               >
-                <Stack.Navigator initialRouteName="Snippets">
+                <Stack.Navigator initialRouteName="Snippets" screenOptions={{ orientation: Platform.OS === 'ios' ? 'all' : 'default' }}>
                   <Stack.Group>
                     <Stack.Screen
                       name="Snippets"
@@ -619,12 +635,13 @@ export default Sentry.wrap(function App() {
                     />
                   </Stack.Group>
                 </Stack.Navigator>
-                <FlashMessage position="top" />
+                <SafeAreaFlashMessage />
               </NavigationContainer>
             </FancyActionSheetProvider>
           </ActionSheetProvider>
         </ApplicationContext.Provider>
       </Sentry.TouchEventBoundary>
+      </SafeAreaProvider>
     </I18nextProvider>
   );
 });
