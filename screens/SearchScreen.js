@@ -1,5 +1,6 @@
+import useScreenLayout from '../layout/useScreenLayout';
 import React, { useContext, useState } from 'react';
-import { useWindowDimensions, Image, Platform, Pressable, SectionList, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Image, Platform, Pressable, SectionList, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import Clipboard from '@react-native-clipboard/clipboard';
 import { useFancyActionSheet } from 'react-native-fancy-action-sheet';
@@ -23,8 +24,8 @@ const SearchScreen = ({ route, navigation }) => {
   const { themer, user, isUserLoading } = useContext(ApplicationContext);
 
   const safeAreaInsets = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
-  const placeholderWidth = Math.max(0, width - safeAreaInsets.left - safeAreaInsets.right - 40);
+  const screenLayout = useScreenLayout();
+  const placeholderWidth = Math.max(0, screenLayout.contentWidth - 40);
 
   const [isLoading, setIsLoading] = useState(false);
   const [query, setQuery] = useState("");
@@ -126,8 +127,8 @@ const SearchScreen = ({ route, navigation }) => {
   };
 
   return (
-    <SafeAreaView edges={['left', 'right']} style={[styles.container, { backgroundColor: themer.getColor('background1') }]}>
-      <View style={[styles.headerView, { backgroundColor: themer.getColor('screenHeader1.background'), paddingTop: safeAreaInsets.top + 17.5 } ]}>
+    <SafeAreaView edges={screenLayout.fullWidth ? [] : ['left', 'right']} style={[styles.container, { backgroundColor: themer.getColor('background1') }]}>
+      <View style={[styles.headerView, { backgroundColor: themer.getColor('screenHeader1.background'), paddingTop: safeAreaInsets.top + 17.5 }, screenLayout.headerInsets ]}>
         <View style={styles.titleView}>
           <Pressable onPress={onBackTapped} hitSlop={20}>
             <Image source={require('../assets/images/back-arrow.png')} style={styles.backIcon} tintColor={themer.getColor('screenHeader1.foreground')} />
@@ -151,7 +152,7 @@ const SearchScreen = ({ route, navigation }) => {
       { (!isLoading && !isUserLoading) && 
         <SectionList
           style={styles.snippetsList}
-          contentContainerStyle={[styles.snippetsListContent, { paddingBottom: 20 + safeAreaInsets.bottom }]}
+          contentContainerStyle={[styles.snippetsListContent, { paddingBottom: 20 + screenLayout.bottomInset }]}
           sections={snippetSections}
           keyExtractor={(item, index) => item + index}
           stickySectionHeadersEnabled={false}

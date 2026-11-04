@@ -5,8 +5,76 @@
 
 #import <React/RCTLinkingManager.h>
 #import <React/RCTConstants.h>
+#import <React/RCTEventEmitter.h>
 
 #import <Firebase.h>
+
+// Display geometry is used only for safe-area presentation, never navigation.
+@interface SnippetaLayoutViewController : UIViewController
+@end
+@implementation SnippetaLayoutViewController
+- (void)viewDidLayoutSubviews
+{
+  [super viewDidLayoutSubviews];
+  [[NSNotificationCenter defaultCenter] postNotificationName:RCTWindowFrameDidChangeNotification object:self];
+}
+@end
+
+@interface SnippetaLayoutModule : RCTEventEmitter <RCTBridgeModule>
+@property(nonatomic) BOOL observing;
+@property(nonatomic, copy) NSDictionary *lastGeometry;
+@end
+@implementation SnippetaLayoutModule
+RCT_EXPORT_MODULE(LayoutNative)
++ (BOOL)requiresMainQueueSetup { return YES; }
+- (dispatch_queue_t)methodQueue { return dispatch_get_main_queue(); }
+- (NSArray<NSString *> *)supportedEvents { return @[@"layoutGeometry"]; }
+- (NSDictionary *)geometry
+{
+  UIWindow *window = UIApplication.sharedApplication.delegate.window;
+  UIWindowScene *scene = window.windowScene;
+  CGRect bounds = scene.screen.bounds;
+  CGFloat toolbarLeft = 0;
+  CGFloat toolbarRight = 0;
+  if (@available(iOS 26.0, *)) {
+    if (UIDevice.currentDevice.userInterfaceIdiom == UIUserInterfaceIdiomPad) {
+      UIView *root = window.rootViewController.view;
+      // Window controls do not contribute to ordinary safeAreaInsets. Reserve
+      // their corner-adapted region only in screen headers.
+      UIEdgeInsets region = [root edgeInsetsForLayoutRegion:[UIViewLayoutRegion safeAreaLayoutRegionWithCornerAdaptation:UIViewLayoutRegionAdaptivityAxisHorizontal]];
+      toolbarLeft = MAX(0, region.left - root.safeAreaInsets.left);
+      toolbarRight = MAX(0, region.right - root.safeAreaInsets.right);
+    }
+  }
+  return @{@"screenWidth": @(bounds.size.width), @"screenHeight": @(bounds.size.height),
+           @"toolbarLeft": @(toolbarLeft), @"toolbarRight": @(toolbarRight),
+           @"isPad": @(UIDevice.currentDevice.userInterfaceIdiom == UIUserInterfaceIdiomPad),
+           @"primary": @([scene.session.role isEqualToString:UIWindowSceneSessionRoleApplication])};
+}
+- (void)startObserving
+{
+  self.observing = YES;
+  [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(geometryChanged:) name:RCTWindowFrameDidChangeNotification object:nil];
+}
+- (void)stopObserving
+{
+  self.observing = NO;
+  [[NSNotificationCenter defaultCenter] removeObserver:self];
+}
+- (void)geometryChanged:(NSNotification *)notification
+{
+  NSDictionary *geometry = [self geometry];
+  if (self.observing && ![geometry isEqualToDictionary:self.lastGeometry]) {
+    self.lastGeometry = geometry;
+    [self sendEventWithName:@"layoutGeometry" body:geometry];
+  }
+}
+RCT_EXPORT_METHOD(getGeometry:(RCTPromiseResolveBlock)resolve rejecter:(RCTPromiseRejectBlock)reject)
+{
+  resolve([self geometry]);
+}
+@end
+
 
 @interface AppDelegate ()
 @property (nonatomic, copy) NSDictionary *reactLaunchOptions;
@@ -74,7 +142,7 @@
   UIView *rootView = [appDelegate.rootViewFactory viewWithModuleName:appDelegate.moduleName
                                                 initialProperties:appDelegate.initialProps
                                                     launchOptions:launchOptions];
-  UIViewController *rootViewController = [appDelegate createRootViewController];
+  UIViewController *rootViewController = [SnippetaLayoutViewController new];
   [appDelegate setRootView:rootView toRootViewController:rootViewController];
   self.window = [[UIWindow alloc] initWithWindowScene:(UIWindowScene *)scene];
   self.window.rootViewController = rootViewController;

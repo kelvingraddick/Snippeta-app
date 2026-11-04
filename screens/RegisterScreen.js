@@ -1,3 +1,4 @@
+import useScreenLayout from '../layout/useScreenLayout';
 import React, { useContext, useState } from 'react';
 import { Image, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -14,6 +15,7 @@ const RegisterScreen = ({ navigation }) => {
   const { themer, loginWithCredentials } = useContext(ApplicationContext);
 
   const safeAreaInsets = useSafeAreaInsets();
+  const screenLayout = useScreenLayout();
 
   const [isLoading, setIsLoading] = useState(false);
   const [user, setUser] = useState({});
@@ -77,8 +79,8 @@ const RegisterScreen = ({ navigation }) => {
   };
 
   return (
-    <SafeAreaView edges={['left', 'right', 'bottom']} style={[styles.container, { backgroundColor: themer.getColor('background1') }]}>
-      <View style={[styles.headerView, { backgroundColor: themer.getColor('screenHeader1.background'), paddingTop: safeAreaInsets.top + 17.5 } ]}>
+    <SafeAreaView edges={screenLayout.fullWidth ? [] : ['left', 'right', 'bottom']} style={[styles.container, { backgroundColor: themer.getColor('background1') }]}>
+      <View style={[styles.headerView, { backgroundColor: themer.getColor('screenHeader1.background'), paddingTop: safeAreaInsets.top + 17.5 }, screenLayout.headerInsets ]}>
         <View style={styles.titleView}>
           <Pressable onPress={onBackTapped} hitSlop={20}>
             <Image source={require('../assets/images/back-arrow.png')} style={styles.backIcon} tintColor={themer.getColor('screenHeader1.foreground')} />
@@ -88,7 +90,7 @@ const RegisterScreen = ({ navigation }) => {
         </View>
       </View>
       <KeyboardAwareScrollView
-        contentContainerStyle={styles.formView}
+        contentContainerStyle={[styles.formView, screenLayout.fullWidth && { paddingBottom: 20 + screenLayout.bottomInset }]}
         extraHeight={100}
         enableOnAndroid={true}
         keyboardShouldPersistTaps={'handled'}

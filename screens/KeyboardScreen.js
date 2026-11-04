@@ -1,3 +1,4 @@
+import useScreenLayout from '../layout/useScreenLayout';
 import React, { useContext, useState } from 'react';
 import { Image, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -11,6 +12,7 @@ const KeyboardScreen = ({ navigation }) => {
   const { themer, refreshFeatureAlerts } = useContext(ApplicationContext);
 
   const safeAreaInsets = useSafeAreaInsets();
+  const screenLayout = useScreenLayout();
 
   const [isInstructionsShowing, setIsInstructionsShowing] = useState(false);
 
@@ -20,8 +22,8 @@ const KeyboardScreen = ({ navigation }) => {
   };
 
   return (
-    <SafeAreaView edges={['left', 'right', 'bottom']} style={[styles.container, { backgroundColor: themer.getColor('background1') }]}>
-      <View style={[styles.headerView, { backgroundColor: themer.getColor('screenHeader1.background'), paddingTop: safeAreaInsets.top + 17.5 } ]}>
+    <SafeAreaView edges={screenLayout.fullWidth ? [] : ['left', 'right', 'bottom']} style={[styles.container, { backgroundColor: themer.getColor('background1') }]}>
+      <View style={[styles.headerView, { backgroundColor: themer.getColor('screenHeader1.background'), paddingTop: safeAreaInsets.top + 17.5 }, screenLayout.headerInsets ]}>
         <View style={styles.titleView}>
           <Pressable onPress={onBackTapped} hitSlop={20}>
             <Image source={require('../assets/images/back-arrow.png')} style={styles.backIcon} tintColor={themer.getColor('screenHeader1.foreground')} />
@@ -30,7 +32,7 @@ const KeyboardScreen = ({ navigation }) => {
           <View style={styles.placeholderIcon} />
         </View>
       </View>
-      <ScrollView style={styles.container}>
+      <ScrollView style={styles.container} contentContainerStyle={screenLayout.fullWidth ? { paddingBottom: screenLayout.bottomInset } : undefined}>
         { !isInstructionsShowing &&
           <>
             <Image source={Platform.OS === 'ios' ? require('../assets/images/keyboard-demo-ios.gif') : require('../assets/images/keyboard-demo-android.gif')} style={[styles.previewImage, { backgroundColor: Platform.OS === 'ios' ? 'rgb(255, 252, 255)' : '#F7F6FB' }]} />

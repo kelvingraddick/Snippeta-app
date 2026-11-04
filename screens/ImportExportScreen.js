@@ -1,3 +1,4 @@
+import useScreenLayout from '../layout/useScreenLayout';
 import React, { useContext, useState } from 'react';
 import { ActivityIndicator, Image, Pressable, SectionList, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -20,6 +21,7 @@ const ImportExportScreen = ({ route, navigation }) => {
   const callbacks = route.params?.callbacks || [];
   const { themer, user, onSnippetChanged } = useContext(ApplicationContext);
   const safeAreaInsets = useSafeAreaInsets();
+  const screenLayout = useScreenLayout();
   const { showFancyActionSheet } = useFancyActionSheet();
   const [isLoading, setIsLoading] = useState(false);
 
@@ -236,7 +238,7 @@ const ImportExportScreen = ({ route, navigation }) => {
   ];
 
   return (
-    <SafeAreaView edges={['left', 'right']} style={[styles.container, { backgroundColor: themer.getColor('background1') }]}>
+    <SafeAreaView edges={screenLayout.fullWidth ? [] : ['left', 'right']} style={[styles.container, { backgroundColor: themer.getColor('background1') }]}>
       <View style={[styles.headerView, { backgroundColor: themer.getColor('screenHeader1.background'), paddingTop: safeAreaInsets.top + 17.5 }]}>
         <View style={styles.titleView}>
           <Pressable onPress={() => navigation.goBack()} hitSlop={20} disabled={isLoading}>
@@ -249,7 +251,7 @@ const ImportExportScreen = ({ route, navigation }) => {
       </View>
       <SectionList
         style={styles.list}
-        contentContainerStyle={[styles.listContent, { paddingBottom: 20 + safeAreaInsets.bottom }]}
+        contentContainerStyle={[styles.listContent, { paddingBottom: 20 + screenLayout.bottomInset }]}
         sections={sections}
         keyExtractor={(item, index) => `${item.label}-${index}`}
         stickySectionHeadersEnabled={false}

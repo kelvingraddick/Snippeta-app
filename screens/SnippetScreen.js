@@ -1,3 +1,4 @@
+import useScreenLayout from '../layout/useScreenLayout';
 import React, { useContext, useRef, useState } from 'react';
 import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -25,6 +26,7 @@ const SnippetScreen = ({ route, navigation }) => {
   const { themer, user, isUserLoading, onSnippetChanged } = useContext(ApplicationContext);
 
   const safeAreaInsets = useSafeAreaInsets();
+  const screenLayout = useScreenLayout();
 
   const snippetColorOptions = [
     { id: colorIds.COLOR_1, color: themer.getColor(colorIds.COLOR_1) }, { id: colorIds.COLOR_2, color: themer.getColor(colorIds.COLOR_2) }, { id: colorIds.COLOR_3, color: themer.getColor(colorIds.COLOR_3) },
@@ -215,9 +217,9 @@ const SnippetScreen = ({ route, navigation }) => {
   };
 
   return (
-      <SafeAreaView edges={['left', 'right', 'bottom']} style={[styles.container, { backgroundColor: themer.getColor('background2') }]}>
-      <KeyboardAwareScrollView style={styles.container} keyboardShouldPersistTaps="handled">
-        <View style={[styles.headerView, { backgroundColor: themer.getColor('screenHeader1.background'), paddingTop: safeAreaInsets.top + 17.5 } ]}>
+      <SafeAreaView edges={screenLayout.fullWidth ? [] : ['left', 'right', 'bottom']} style={[styles.container, { backgroundColor: themer.getColor('background2') }]}>
+      <KeyboardAwareScrollView style={styles.container} contentContainerStyle={screenLayout.fullWidth ? { paddingBottom: screenLayout.bottomInset } : undefined} keyboardShouldPersistTaps="handled">
+        <View style={[styles.headerView, { backgroundColor: themer.getColor('screenHeader1.background'), paddingTop: safeAreaInsets.top + 17.5 }, screenLayout.headerInsets ]}>
           <View style={styles.titleView}>
             <Pressable onPress={onBackTapped} hitSlop={20}>
               <Image source={require('../assets/images/back-arrow.png')} style={styles.backIcon} tintColor={themer.getColor('screenHeader1.foreground')} />

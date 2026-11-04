@@ -1,3 +1,4 @@
+import useScreenLayout from '../layout/useScreenLayout';
 import React, { useContext, useEffect, useState } from 'react';
 import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -17,6 +18,7 @@ const MoveScreen = ({ route, navigation }) => {
   const { t } = useTranslation(['common', 'snippets', 'errors']);
   const { themer, user, isUserLoading, onSnippetChanged } = useContext(ApplicationContext);
   const safeAreaInsets = useSafeAreaInsets();
+  const screenLayout = useScreenLayout();
 
   const snippet = route.params?.snippet;
   const callbacks = route.params?.callbacks || [];
@@ -187,8 +189,8 @@ const MoveScreen = ({ route, navigation }) => {
   };
 
   return (
-    <SafeAreaView edges={['left', 'right']} style={[styles.container, { backgroundColor: themer.getColor('background1') }]}>
-      <View style={[styles.headerView, { backgroundColor: themer.getColor('screenHeader1.background'), paddingTop: safeAreaInsets.top + 17.5 } ]}>
+    <SafeAreaView edges={screenLayout.fullWidth ? [] : ['left', 'right']} style={[styles.container, { backgroundColor: themer.getColor('background1') }]}>
+      <View style={[styles.headerView, { backgroundColor: themer.getColor('screenHeader1.background'), paddingTop: safeAreaInsets.top + 17.5 }, screenLayout.headerInsets ]}>
         <View style={styles.titleView}>
           <Pressable onPress={onBackTapped} hitSlop={20} disabled={isLoading}>
             <Image source={require('../assets/images/back-arrow.png')} style={styles.backIcon} tintColor={themer.getColor('screenHeader1.foreground')} />
@@ -209,7 +211,7 @@ const MoveScreen = ({ route, navigation }) => {
         </View>
       }
       {(!isLoading && !isUserLoading && groups.length > 0) &&
-        <ScrollView style={styles.groupList} contentContainerStyle={[styles.groupListContent, { paddingBottom: 40 + safeAreaInsets.bottom }]} keyboardShouldPersistTaps={'handled'}>
+        <ScrollView style={styles.groupList} contentContainerStyle={[styles.groupListContent, { paddingBottom: 40 + screenLayout.bottomInset }]} keyboardShouldPersistTaps={'handled'}>
           {groups.map(group => {
             const rowMarginLeft = (group.listDepth ?? 0) * 12;
             return (

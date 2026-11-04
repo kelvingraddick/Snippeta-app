@@ -1,3 +1,4 @@
+import useScreenLayout from '../layout/useScreenLayout';
 import React, { useContext, useEffect, useState } from 'react';
 import { ActivityIndicator, Image, Linking, Platform, Pressable, SectionList, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -30,6 +31,7 @@ const SettingsScreen = ({ route, navigation }) => {
   const { themer, updateThemer, startThemePreview, endThemePreview, isThemePreview, appearanceMode, updateAppearanceMode, user, isUserLoading, logout, entitlements, updateEntitlements, refreshFeatureAlerts, subscription, } = useContext(ApplicationContext);
 
   const safeAreaInsets = useSafeAreaInsets();
+  const screenLayout = useScreenLayout();
 
   const [isLoading, setIsLoading] = useState(false);
   const [subscriptionPrice, setSubscriptionPrice] = useState();
@@ -404,8 +406,8 @@ const SettingsScreen = ({ route, navigation }) => {
   }
 
   return (
-    <SafeAreaView edges={['left', 'right']} style={[styles.container, { backgroundColor: themer.getColor('background1') }]}>
-      <View style={[styles.headerView, { backgroundColor: themer.getColor('screenHeader1.background'), paddingTop: safeAreaInsets.top + 17.5 } ]}>
+    <SafeAreaView edges={screenLayout.fullWidth ? [] : ['left', 'right']} style={[styles.container, { backgroundColor: themer.getColor('background1') }]}>
+      <View style={[styles.headerView, { backgroundColor: themer.getColor('screenHeader1.background'), paddingTop: safeAreaInsets.top + 17.5 }, screenLayout.headerInsets ]}>
         <View style={styles.titleView}>
           <Pressable onPress={onBackTapped} disabled={isLoading} hitSlop={20}>
             <Image source={require('../assets/images/back-arrow.png')} style={styles.backIcon} tintColor={themer.getColor('screenHeader1.foreground')} />
@@ -436,7 +438,7 @@ const SettingsScreen = ({ route, navigation }) => {
       </View>
       <SectionList
         style={styles.settingsList}
-        contentContainerStyle={[styles.settingsListContent, { paddingBottom: 20 + safeAreaInsets.bottom }]}
+        contentContainerStyle={[styles.settingsListContent, { paddingBottom: 20 + screenLayout.bottomInset }]}
         sections={settingSections}
         keyExtractor={(item, index) => index}
         stickySectionHeadersEnabled={false}
