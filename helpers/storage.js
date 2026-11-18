@@ -414,6 +414,15 @@ const resetAllFeatureAlerts = async () => {
   console.log('storage.js -> resetAllFeatureAlerts: Successfully reset all feature alerts');
 };
 
+const getPromotionLaunchCount = async () => {
+  const count = Number(await AsyncStorage.getItem(storageKeys.PROMOTION_LAUNCH_COUNT));
+  return Number.isSafeInteger(count) && count >= 0 ? count : 0;
+};
+
+const savePromotionLaunchCount = count => AsyncStorage.setItem(storageKeys.PROMOTION_LAUNCH_COUNT, String(count));
+const getIsPromotionRetired = async appId => (await AsyncStorage.getItem(storageKeys.PROMOTION_RETIRED + appId)) === 'true';
+const retirePromotion = appId => AsyncStorage.setItem(storageKeys.PROMOTION_RETIRED + appId, 'true');
+
 export default {
   getCredentials,
   saveCredentials,
@@ -443,4 +452,8 @@ export default {
   resetAllFeatureAlerts,
   getLanguage,
   saveLanguage,
+  getPromotionLaunchCount,
+  savePromotionLaunchCount,
+  getIsPromotionRetired,
+  retirePromotion,
 };

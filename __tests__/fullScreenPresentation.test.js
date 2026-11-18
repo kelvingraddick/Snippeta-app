@@ -29,6 +29,7 @@ jest.mock('../components/ActionButton', () => 'ActionButton');
 jest.mock('../components/SnippetView', () => 'SnippetView');
 jest.mock('../components/SnippetaCloudView', () => 'SnippetaCloudView');
 jest.mock('../components/FeatureAlertsView', () => 'FeatureAlertsView');
+jest.mock('../components/PromotedAppCard', () => 'PromotedAppCard');
 
 const app = { themer: { getColor: () => '#222222', getPlaceholderTextColor: () => '#777777' }, isUserLoading: false };
 const full = { fullWidth: true, bottomInset: 34, contentWidth: 951, headerInsets: { paddingLeft: 20, paddingRight: 104 } };
@@ -42,6 +43,7 @@ test('full-width list keeps copy-and-stay, group pushes, and explicit Edit in th
   await act(async () => { screen = renderer.create(<ApplicationContext.Provider value={app}><SnippetsScreen route={{}} navigation={navigation} /></ApplicationContext.Provider>); });
   expect(screen.root.findByType('SafeAreaView').props.edges).toEqual([]);
   const row = screen.root.findAllByType('SnippetView')[0];
+  expect(screen.root.findAllByType('PromotedAppCard')).toHaveLength(1);
   const snippet = row.props.snippet;
   act(() => row.props.onSnippetTapped(snippet));
   expect(Clipboard.setString).toHaveBeenLastCalledWith('Text');
@@ -56,6 +58,13 @@ test('full-width list keeps copy-and-stay, group pushes, and explicit Edit in th
   expect(actions[0].props.isLeft).toBe(true);
   expect(actions[1].props.isRight).toBe(true);
   expect(actions[0].props.flexibleLabel).toBeUndefined();
+  act(() => screen.unmount());
+});
+
+test('group lists do not contain the Home promotion', async () => {
+  let screen;
+  await act(async () => { screen = renderer.create(<ApplicationContext.Provider value={app}><SnippetsScreen route={{ params: { parentSnippet: { id: 'group', type: 1, source: 0 } } }} navigation={{ navigate: jest.fn(), push: jest.fn() }} /></ApplicationContext.Provider>); });
+  expect(screen.root.findAllByType('PromotedAppCard')).toHaveLength(0);
   act(() => screen.unmount());
 });
 

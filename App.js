@@ -32,6 +32,7 @@ import widget from './helpers/widget';
 import banner from './helpers/banner';
 import RevenueCat from './helpers/revenueCat';
 import analytics from './helpers/analytics';
+import { initializePromotionSession } from './helpers/promotions';
 import SnippetsScreen from './screens/SnippetsScreen';
 import SnippetScreen from './screens/SnippetScreen';
 import MoveScreen from './screens/MoveScreen';
@@ -105,6 +106,7 @@ export default Sentry.wrap(function App() {
 
   useEffect(() => {
     console.log('\n\n\nApp.js -> useEffect: STARTING APP');
+    initializePromotionSession();
 
     initI18n().then((i18n) => { setI18nInstance(i18n); });
 

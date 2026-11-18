@@ -68,6 +68,18 @@
       "actionText": "En savoir plus"
     }
   },
-  "pro": "PRO"
+  "pro": "PRO",
+  "promotions": {
+    "moreFromUs": "Nos autres applications",
+    "meet": "Voici {{app}}",
+    "discover": "Découvrir {{app}}",
+    "dismiss": "Masquer la promotion de {{app}}",
+    "opensBrowser": "Ouvre le site web dans votre navigateur",
+    "openFailed": "Impossible d’ouvrir le site web. Veuillez réessayer.",
+    "dismissFailed": "Impossible d’enregistrer votre préférence. Veuillez réessayer.",
+    "hoyst": {
+      "description": "Allez au bout de vos objectifs avec un peu de soutien de votre Cercle."
+    }
+  }
 }
 

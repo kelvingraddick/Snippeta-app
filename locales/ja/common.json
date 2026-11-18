@@ -68,5 +68,17 @@
       "actionText": "詳細を見る"
     }
   },
-  "pro": "PRO"
+  "pro": "PRO",
+  "promotions": {
+    "moreFromUs": "その他のアプリ",
+    "meet": "{{app}}のご紹介",
+    "discover": "{{app}}について見る",
+    "dismiss": "{{app}}の紹介を非表示にする",
+    "opensBrowser": "ブラウザでウェブサイトを開きます",
+    "openFailed": "ウェブサイトを開けませんでした。もう一度お試しください。",
+    "dismissFailed": "設定を保存できませんでした。もう一度お試しください。",
+    "hoyst": {
+      "description": "サークルの仲間と支え合いながら、目標の達成を目指しましょう。"
+    }
+  }
 }

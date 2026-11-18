@@ -68,6 +68,18 @@
       "actionText": "Learn More"
     }
   },
-  "pro": "PRO"
+  "pro": "PRO",
+  "promotions": {
+    "moreFromUs": "More from us",
+    "meet": "Meet {{app}}",
+    "discover": "Discover {{app}}",
+    "dismiss": "Dismiss {{app}} promotion",
+    "opensBrowser": "Opens the website in your browser",
+    "openFailed": "Could not open the website. Please try again.",
+    "dismissFailed": "Could not save your preference. Please try again.",
+    "hoyst": {
+      "description": "Follow through on your goals with a little support from your Circle."
+    }
+  }
 }
 

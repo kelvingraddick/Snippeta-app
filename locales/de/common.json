@@ -68,6 +68,18 @@
       "actionText": "Mehr erfahren"
     }
   },
-  "pro": "PRO"
+  "pro": "PRO",
+  "promotions": {
+    "moreFromUs": "Mehr von uns",
+    "meet": "Entdecke {{app}}",
+    "discover": "{{app}} kennenlernen",
+    "dismiss": "Werbung für {{app}} ausblenden",
+    "opensBrowser": "Öffnet die Website in deinem Browser",
+    "openFailed": "Die Website konnte nicht geöffnet werden. Bitte versuche es erneut.",
+    "dismissFailed": "Deine Einstellung konnte nicht gespeichert werden. Bitte versuche es erneut.",
+    "hoyst": {
+      "description": "Verfolge deine Ziele mit etwas Unterstützung von deinem Circle."
+    }
+  }
 }
 

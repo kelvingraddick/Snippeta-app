@@ -1,6 +1,6 @@
 import useScreenLayout from '../layout/useScreenLayout';
 import React, { useContext, useEffect, useRef, useState } from 'react';
-import { Image, Platform, Pressable, RefreshControl, SectionList, Share, StyleSheet, Text, View } from 'react-native';
+import { Image, Platform, Pressable, RefreshControl, ScrollView, SectionList, Share, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import Clipboard from '@react-native-clipboard/clipboard';
 import { useFancyActionSheet } from 'react-native-fancy-action-sheet';
@@ -22,6 +22,8 @@ import ActionButton from '../components/ActionButton';
 import SnippetView from '../components/SnippetView';
 import SnippetaCloudView from '../components/SnippetaCloudView';
 import FeatureAlertsView from '../components/FeatureAlertsView';
+import PromotedAppCard from '../components/PromotedAppCard';
+import { promotedApps } from '../constants/promotedApps';
 import analytics from '../helpers/analytics';
 
 const SnippetsScreen = ({ route, navigation }) => {
@@ -43,6 +45,9 @@ const SnippetsScreen = ({ route, navigation }) => {
   const [isCloudSectionVisible, setIsCloudSectionVisible] = useState(true);
 
   const isEligibleForTutorial = useRef(true);
+  const snippetsListRef = useRef(null);
+  const promotionRef = useRef(null);
+  const checkPromotionVisibility = () => promotionRef.current?.checkVisibility();
 
   const { showFancyActionSheet } = useFancyActionSheet();
 
@@ -403,6 +408,11 @@ const SnippetsScreen = ({ route, navigation }) => {
       }
       { (!isLoading && !isUserLoading && snippetSections.length > 0) && 
         <SectionList
+          ref={snippetsListRef}
+          onScroll={checkPromotionVisibility}
+          onLayout={checkPromotionVisibility}
+          onContentSizeChange={checkPromotionVisibility}
+          scrollEventThrottle={100}
           style={styles.snippetsList}
           contentContainerStyle={[styles.snippetsGroup, { paddingBottom: 20 + screenLayout.bottomInset }]}
           sections={snippetSections}
@@ -451,18 +461,22 @@ const SnippetsScreen = ({ route, navigation }) => {
             </>
           )}
           renderSectionFooter={() => <View style={{ height: 17 }}></View>}
-          ListFooterComponent={() => <View style={{ height: 50 }}></View>}
+          ListFooterComponent={<>
+            {isRootSnippetsScreen && <PromotedAppCard ref={promotionRef} app={promotedApps[0]} placement="home" themer={themer} listRef={snippetsListRef} />}
+            <View style={{ height: 50 }} />
+          </>}
         />
       }
       { (isRootSnippetsScreen && !isLoading && !isUserLoading && snippetSections.length == 0) && 
-        <View style={styles.snippetsGroup}>
+        <ScrollView ref={snippetsListRef} contentContainerStyle={[styles.snippetsGroup, { paddingBottom: 20 + screenLayout.bottomInset }]} onScroll={checkPromotionVisibility} onLayout={checkPromotionVisibility} onContentSizeChange={checkPromotionVisibility} scrollEventThrottle={100}>
           <FeatureAlertsView
             themer={themer}
             user={user}
             onAlertDismissed={onAlertDismissed}
             onActionTapped={onAlertActionTapped}
           />
-        </View>
+          <PromotedAppCard ref={promotionRef} app={promotedApps[0]} placement="home" themer={themer} listRef={snippetsListRef} />
+        </ScrollView>
       }
     </SafeAreaView>
   );

@@ -1,5 +1,5 @@
 import useScreenLayout from '../layout/useScreenLayout';
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useContext, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Image, Linking, Platform, Pressable, SectionList, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFancyActionSheet } from 'react-native-fancy-action-sheet';
@@ -24,6 +24,8 @@ import { appearanceModes } from '../constants/appearanceModes';
 import SnippetaCloudView from '../components/SnippetaCloudView';
 import ActionButton from '../components/ActionButton';
 import SettingView from '../components/SettingView';
+import PromotedAppCard from '../components/PromotedAppCard';
+import { promotedApps } from '../constants/promotedApps';
 
 const SettingsScreen = ({ route, navigation }) => {
   const { t } = useTranslation(['common', 'settings', 'errors']);
@@ -37,6 +39,9 @@ const SettingsScreen = ({ route, navigation }) => {
   const [subscriptionPrice, setSubscriptionPrice] = useState();
   const [currentLanguage, setCurrentLanguage] = useState(i18n.language);
   const [storedLanguage, setStoredLanguage] = useState(null);
+  const settingsListRef = useRef(null);
+  const promotionRefs = useRef({});
+  const checkPromotionVisibility = () => Object.values(promotionRefs.current).forEach(card => card?.checkVisibility());
 
   const { showFancyActionSheet } = useFancyActionSheet();
 
@@ -146,6 +151,7 @@ const SettingsScreen = ({ route, navigation }) => {
       settings.push({ title: t('settings:sections.notifications'), data: notificationSettings }); 
       settings.push({ title: t('settings:sections.data'), data: dataSettings });
       settings.push({ title: t('settings:sections.inAppPurchase'), data: inAppPurchaseSettings }); 
+      settings.push({ title: t('common:promotions.moreFromUs'), data: promotedApps.map(app => ({ promotion: app })) });
       settings.push({ title: t('settings:sections.getInTouch'), data: getInTouchSettings }); 
       settings.push({ title: t('settings:sections.info'), data: infoSettings });  
     } catch (error) {
@@ -437,6 +443,11 @@ const SettingsScreen = ({ route, navigation }) => {
         }
       </View>
       <SectionList
+        ref={settingsListRef}
+        onScroll={checkPromotionVisibility}
+        onLayout={checkPromotionVisibility}
+        onContentSizeChange={checkPromotionVisibility}
+        scrollEventThrottle={100}
         style={styles.settingsList}
         contentContainerStyle={[styles.settingsListContent, { paddingBottom: 20 + screenLayout.bottomInset }]}
         sections={settingSections}
@@ -463,7 +474,9 @@ const SettingsScreen = ({ route, navigation }) => {
             <Text style={[styles.sectionHeaderText, { color: themer.getColor('listHeader1.foreground') }]}>{title}</Text>
           </View>
         )}
-        renderItem={({item, index, section}) => <SettingView label={item.label} isPro={item.isPro} onTapped={item.onTapped} isSelectable={item.isSelectable} isSelected={item.isSelected} isSwitchEnabled={item.isSwitchEnabled} onSwitchToggled={item.onSwitchToggled} isTop={index === 0} isBottom={index === section.data.length - 1} themer={themer} />}
+        renderItem={({item, index, section}) => item.promotion
+          ? <PromotedAppCard ref={card => { promotionRefs.current[item.promotion.id] = card; }} app={item.promotion} placement="settings" themer={themer} listRef={settingsListRef} />
+          : <SettingView label={item.label} isPro={item.isPro} onTapped={item.onTapped} isSelectable={item.isSelectable} isSelected={item.isSelected} isSwitchEnabled={item.isSwitchEnabled} onSwitchToggled={item.onSwitchToggled} isTop={index === 0} isBottom={index === section.data.length - 1} themer={themer} />}
         renderSectionFooter={() => <View style={{ height: 20 }}></View>}
         ListFooterComponent={() => <Text style={[styles.footerView, { color: themer.getColor('listHeader1.foreground') }]}>
           <Trans i18nKey="settings:version" values={{ version: appSettings.VERSION_NUMBER, build: appSettings.BUILD_NUMBER }} components={{ bold: <Text style={{ fontWeight: 'bold' }} />, italic: <Text style={{ fontStyle: 'italic' }} /> }} />

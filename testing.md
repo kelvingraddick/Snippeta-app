@@ -729,3 +729,23 @@ This supersedes the workspace behavior described in the earlier entries. Restore
 Evidence: `/Users/kelvin/.codex/visualizations/2026/10/27/01a17b56-11b9-7ac0-b435-07ae379fc2c2/full-screen-restore-2026-11-04/`. Native captures: duo-list-landscape.png, duo-editor-landscape.png (2853 x 2007 @3), duo-list-front.png, duo-editor-front.png, duo-search.png (1398 x 2034 @3), ipad-editor.png (1488 x 2266 @2), ipad-list-landscape.png, iphone18-editor.png and iphone18-landscape.png. duo-before.png records the superseded split group/editor state; it is an architectural reference, not an identical-content comparison. Full final captures were visually inspected in Device Hub. Build, Jest, lint and install-identity evidence is alongside them.
 
 This scoped rollback does not claim a fresh complete cloud/account mutation, keyboard/widget extension, import/export, Dynamic Type, theme, iPad resizing, VoiceOver, edge-swipe or physical-device pass. Earlier preview fixes are preserved in source; GIF animation was not retested in this pass. Regular-iPhone behavior is intentionally the original behavior, including original saving/dismissal semantics. Left Device Hub on the Duo inner landscape root list, Capture Keyboard off; iPad mini and iPhone 18 Pro restored to portrait. Device Hub coordination released after checks.
+
+## 2026-11-13: Hoyst cross-promotion
+
+Settings has a permanent "More from us" section immediately before "Get in touch." Home features Hoyst below the root snippet list starting on the second cold launch after this feature is installed. Groups, Search and the editor do not feature it. Closing the Home card or successfully opening Hoyst retires that card locally; Settings remains available. Credentials deletion and "Reset feature alerts" preserve retirement. Reinstallation can reset it.
+
+Both placements share localized copy, Hoyst's official icon layer on its native white backing, browser-opening/error handling and campaign attribution. Promotions use separate local storage keys. Actual visible impressions are deduplicated per app and placement per process; measurements use the native scroll view rather than its responder.
+
+Verification:
+- 45 assertions passed in the promotion helper/card, storage import/persistence, full-screen navigation and screen geometry suites. These include first/second launch eligibility, overlapping initialization, dismissal/reset independence, failed-open retries, duplicate-tap prevention, foreground/focus visibility and a missing native scroll ref.
+- iOS Release simulator build and Android production JavaScript/asset bundle passed. Scoped new files have no ESLint errors; the seven errors across touched existing files match their HEAD baselines.
+- Four native XCTest cases passed in isolated simulators: the complete iPhone promotion flow, iPad Settings, iPhone dark Settings at the largest standard text size, and Duo dark Home at accessibility-medium text size. The iPhone flow checks cold launches, dismissal persistence, the permanent Settings card, browser handoff and return to Settings.
+- Screenshots, native test summaries, the native test driver and build/test logs are saved under `build/promotions-2026-11-13/`. This is a scoped simulator pass. Physical devices, Android native UI, VoiceOver operation and the full Duo folding/orientation matrix were not repeated.
+
+## 2026-11-17: Commit review and validation
+
+Promotion persistence coverage now lives in `__tests__/storagePromotions.test.js`, separate from import recovery. The focused promotion, persistence, navigation and geometry checks passed 45 assertions across six suites. ESLint error signatures across the touched existing files match their seven-error baseline; no new errors were introduced.
+
+The production widget-body/entity harness passed 87 fresh native checks in the dedicated Snippeta 2.10 Phone QA simulator. Three release-tool tests verify device restrictions, discarding stale widget reports and revalidating exports before packaging. All nine metadata sets and 108 screenshot exports passed the existing validators; the OCR and contact-sheet Swift utilities compile. These checks do not repeat physical-device or App Store submission acceptance.
+
+Credential and service-environment changes remain outside the commits. Build-number metadata is staged separately. Superseded screenshot-rendering and incomplete-preview scripts are archived under the ignored `build/release-2.10/legacy-tools/` directory.
