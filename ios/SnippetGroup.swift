@@ -80,7 +80,7 @@ struct SnippetGroupQuery: EntityQuery {
   func entities(for identifiers: [SnippetGroup.ID]) async throws -> [SnippetGroup] {
     let allSnippetGroups = fetchSnippetGroups()
     print("Fetched snippet groups entitles: \(allSnippetGroups.count)")
-    return allSnippetGroups
+    return allSnippetGroups.filter { identifiers.contains($0.id) }
   }
   
   func suggestedEntities() async throws -> [SnippetGroup] {

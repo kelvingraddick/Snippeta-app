@@ -18,30 +18,39 @@ struct ShortcutWidgetEntryView : View {
   @Environment(\.widgetFamily) var widgetFamily
 
   var body: some View {
+    ShortcutWidgetContent(entry: entry, widgetFamily: widgetFamily)
+  }
+}
+
+struct ShortcutWidgetContent: View {
+  let entry: ShortcutWidgetAppIntentTimelineProvider.Entry
+  let widgetFamily: WidgetFamily
+
+  var body: some View {
     VStack(alignment: .leading, spacing: 0) {
         
       if widgetFamily == .systemSmall {
-        getSnippetsGroupButton(snippetGroup: entry.configuration.snippetGroup1!, themer: entry.themer)
+        getSnippetsGroupButton(snippetGroup: entry.configuration.snippetGroup1, themer: entry.themer)
       } else if widgetFamily == .systemMedium {
         HStack(alignment: .center) {
-          getSnippetsGroupButton(snippetGroup: entry.configuration.snippetGroup1!, themer: entry.themer)
+          getSnippetsGroupButton(snippetGroup: entry.configuration.snippetGroup1, themer: entry.themer)
           Rectangle().frame(width: 1).foregroundColor(.primary.opacity(0.10))
-          getSnippetsGroupButton(snippetGroup: entry.configuration.snippetGroup2!, themer: entry.themer)
+          getSnippetsGroupButton(snippetGroup: entry.configuration.snippetGroup2, themer: entry.themer)
         }
         .frame(maxWidth: .infinity)
       } else { // .systemLarge or larger
         VStack(alignment: .leading, spacing: 0) {
           HStack(alignment: .top) {
-            getSnippetsGroupButton(snippetGroup: entry.configuration.snippetGroup1!, themer: entry.themer).padding(.top, 10)
+            getSnippetsGroupButton(snippetGroup: entry.configuration.snippetGroup1, themer: entry.themer).padding(.top, 10)
             Rectangle().frame(width: 1).foregroundColor(.primary.opacity(0.10))
-            getSnippetsGroupButton(snippetGroup: entry.configuration.snippetGroup2!, themer: entry.themer).padding(.top, 10)
+            getSnippetsGroupButton(snippetGroup: entry.configuration.snippetGroup2, themer: entry.themer).padding(.top, 10)
           }
           .frame(maxWidth: .infinity)
           Rectangle().frame(height: 1).foregroundColor(.primary.opacity(0.10))
           HStack(alignment: .top) {
-            getSnippetsGroupButton(snippetGroup: entry.configuration.snippetGroup3!, themer: entry.themer).padding(.top, 10)
+            getSnippetsGroupButton(snippetGroup: entry.configuration.snippetGroup3, themer: entry.themer).padding(.top, 10)
             Rectangle().frame(width: 1).foregroundColor(.primary.opacity(0.10))
-            getSnippetsGroupButton(snippetGroup: entry.configuration.snippetGroup4!, themer: entry.themer).padding(.top, 10)
+            getSnippetsGroupButton(snippetGroup: entry.configuration.snippetGroup4, themer: entry.themer).padding(.top, 10)
           }
           .frame(maxWidth: .infinity)
         }
@@ -83,8 +92,9 @@ struct ShortcutWidgetEntryView : View {
   }
 }
 
-private func getSnippetsGroupButton(snippetGroup: SnippetGroup, themer: Themer) -> some View {
-  return
+@ViewBuilder
+private func getSnippetsGroupButton(snippetGroup: SnippetGroup?, themer: Themer) -> some View {
+  if let snippetGroup {
     Link(destination: URL(string: "snippeta://snippets/\(snippetGroup.id)")!) {
       HStack(alignment: .center, spacing: 7) {
         Image(systemName: "rectangle.stack.fill")
@@ -100,12 +110,18 @@ private func getSnippetsGroupButton(snippetGroup: SnippetGroup, themer: Themer) 
       }
       .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
     }
+  } else {
+    Label("Choose a group", systemImage: "rectangle.stack")
+      .font(.footnote)
+      .foregroundStyle(.secondary)
+      .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+  }
 }
 
 struct ShortcutWidgetAppIntentTimelineProvider: AppIntentTimelineProvider {
   func placeholder(in context: Context) -> ShortcutWidgetTimelineEntry {
     let themer = Themer()
-    return ShortcutWidgetTimelineEntry(date: Date(), configuration: ShortcutWidgetConfigurationIntent(), themer: themer)
+    return ShortcutWidgetTimelineEntry(date: Date(), configuration: .defaultValue, themer: themer)
   }
   
   func snapshot(for configuration: ShortcutWidgetConfigurationIntent, in context: Context) async -> ShortcutWidgetTimelineEntry {

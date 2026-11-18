@@ -16,11 +16,20 @@ struct GroupWidget: Widget {
 struct GroupWidgetEntryView : View {
   var entry: GroupWidgetAppIntentTimelineProvider.Entry
   @Environment(\.widgetFamily) var widgetFamily
+
+  var body: some View {
+    GroupWidgetContent(entry: entry, widgetFamily: widgetFamily)
+  }
+}
+
+struct GroupWidgetContent: View {
+  let entry: GroupWidgetAppIntentTimelineProvider.Entry
+  let widgetFamily: WidgetFamily
   
   var body: some View {
     VStack(alignment: .leading, spacing: 5) {
         
-      Text(entry.configuration.snippetGroup?.title ?? "Text")
+      Text(entry.configuration.snippetGroup?.title ?? String(localized: "Snippet Group"))
         .font(.footnote)
         .bold()
         .truncationMode(.tail).multilineTextAlignment(.leading)
@@ -28,15 +37,24 @@ struct GroupWidgetEntryView : View {
       
       Spacer().frame(height: 0)
       
-      if let snippets = entry.configuration.snippetGroup!.snippets?
+      if let snippets = entry.configuration.snippetGroup?.snippets,
+         !snippets.isEmpty {
+        let sortedSnippets = snippets
         .sorted(by: { return $0.source != $1.source ?
           $0.source > $1.source : // Descending order for .source ("On device", then "Cloud")
           $0.order_index < $1.order_index // Ascending order for .order_index
-        }) {
+        })
         let maxSnippets = (widgetFamily == .systemSmall || widgetFamily == .systemMedium) ? 3 : 8;
-        ForEach((0...min((maxSnippets - 1), (snippets.count - 1))), id: \.self) {
-          getSnippetGroupButton(snippetGroup: snippets[$0], themer: entry.themer)
+        ForEach(Array(sortedSnippets.prefix(maxSnippets).enumerated()), id: \.offset) { _, snippet in
+          getSnippetGroupButton(snippetGroup: snippet, themer: entry.themer)
         }
+      } else {
+        Text(entry.configuration.snippetGroup == nil
+          ? String(localized: "Touch and hold this widget to choose a group.")
+          : String(localized: "This group has no snippets."))
+          .font(.caption)
+          .foregroundStyle(.secondary)
+          .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
       }
     }
     .containerBackground(for: .widget) {
@@ -71,7 +89,7 @@ private func getSnippetGroupButton(snippetGroup: SnippetGroup, themer: Themer) -
 struct GroupWidgetAppIntentTimelineProvider: AppIntentTimelineProvider {
   func placeholder(in context: Context) -> GroupWidgetTimelineEntry {
     let themer = Themer()
-    return GroupWidgetTimelineEntry(date: Date(), configuration: GroupWidgetConfigurationIntent(), themer: themer)
+    return GroupWidgetTimelineEntry(date: Date(), configuration: .defaultValue, themer: themer)
   }
   
   func snapshot(for configuration: GroupWidgetConfigurationIntent, in context: Context) async -> GroupWidgetTimelineEntry {
