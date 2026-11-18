@@ -1,0 +1,128 @@
+{
+  "reviewedAt": "2026-11-06T02:58:02.734659+00:00",
+  "decision": "Retain published 2.9 keyword phrases, remove the speculative replacement set, and restore every published subtitle. Normalize only comma delimiter punctuation and adjacent whitespace.",
+  "rationale": [
+    "The draft replacement was not supported by keyword demand, ranking or acquisition evidence.",
+    "Published baseline phrases differ materially from the speculative set. Retaining them avoids an unmeasured change during the 2.10 release.",
+    "App Store Connect acquisition data is aggregate by source, not keyword attribution. It cannot identify which published phrase drives traffic or predict the replacement set.",
+    "No per-keyword demand, competition or historical rank dataset was available in the sources reviewed. No claim of improved reach is made.",
+    "Apple documents commas without adjacent spaces as keyword separators. Japanese punctuation separators were changed to ASCII commas; Latin delimiter spaces were removed. All words, phrase-internal spaces and phrase order were preserved."
+  ],
+  "scope": {
+    "appID": "1282250868",
+    "locales": 9,
+    "subtitleReadbackVerified": true,
+    "keywordReadbackVerified": true,
+    "liveVersionModified": false,
+    "draftVersion": "2.10",
+    "submitted": false
+  },
+  "authorities": [
+    {
+      "url": "https://developer.apple.com/app-store/search/",
+      "supports": "Keyword relevance, comma formatting, source-filtered acquisition monitoring; does not predict lift."
+    },
+    {
+      "url": "https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition",
+      "supports": "Acquisition source scope and interpretation."
+    },
+    {
+      "url": "https://ads.apple.com/app-store/help/recommendations/0055-review-recommendations",
+      "supports": "Apple Ads offers relative keyword search popularity; no such scores were obtained for this task."
+    }
+  ],
+  "analyticsEvidence": "build/release-2.10/evidence/search-acquisition-baseline.json",
+  "comparison": [
+    {
+      "locale": "en-US",
+      "publishedKeywords": "copy paste, copy history, paste text, clipboard manager, paste keyboard, keyboard shortcuts, snippet",
+      "rejectedReplacementKeywords": "clipboard,template,saved,replies,expander,shortcut,phrase,email,message,prompt,organize,writing",
+      "finalKeywords": "copy paste,copy history,paste text,clipboard manager,paste keyboard,keyboard shortcuts,snippet",
+      "termsAddedVersusPublished": [],
+      "termsRemovedVersusPublished": [],
+      "subtitleRestored": "Text manager & paste keyboard",
+      "subtitleReplaced": "Text snippets & reply keyboard"
+    },
+    {
+      "locale": "fr-FR",
+      "publishedKeywords": "copier coller, historique copier, coller texte, gestion presse-papiers, clavier, raccourcis, snippe",
+      "rejectedReplacementKeywords": "presse-papiers,modèle,réponse,raccourci,phrase,courriel,message,prompt,organiser,rapide,productivité",
+      "finalKeywords": "copier coller,historique copier,coller texte,gestion presse-papiers,clavier,raccourcis,snippe",
+      "termsAddedVersusPublished": [],
+      "termsRemovedVersusPublished": [],
+      "subtitleRestored": "Gestion texte & clavier coller",
+      "subtitleReplaced": "Textes et clavier de réponses"
+    },
+    {
+      "locale": "fr-CA",
+      "publishedKeywords": "copier coller, historique copier, coller texte, gestion presse-papiers, clavier, raccourcis, snippe",
+      "rejectedReplacementKeywords": "presse-papiers,modèle,réponse,raccourci,phrase,courriel,message,prompt,organiser,rapide,productivité",
+      "finalKeywords": "copier coller,historique copier,coller texte,gestion presse-papiers,clavier,raccourcis,snippe",
+      "termsAddedVersusPublished": [],
+      "termsRemovedVersusPublished": [],
+      "subtitleRestored": "Gestion texte & clavier coller",
+      "subtitleReplaced": "Textes et clavier de réponses"
+    },
+    {
+      "locale": "de-DE",
+      "publishedKeywords": "kopieren einfügen, kopierverlauf, text einfügen, zwischenablage, tastatur, shortcuts, snippet",
+      "rejectedReplacementKeywords": "zwischenablage,vorlage,antwort,kürzel,phrase,mail,nachricht,prompt,ordnen,schnell,produktivität",
+      "finalKeywords": "kopieren einfügen,kopierverlauf,text einfügen,zwischenablage,tastatur,shortcuts,snippet",
+      "termsAddedVersusPublished": [],
+      "termsRemovedVersusPublished": [],
+      "subtitleRestored": "Textmanager & einfügetastatur",
+      "subtitleReplaced": "Textbausteine und Tastatur"
+    },
+    {
+      "locale": "ja",
+      "publishedKeywords": "コピー＆ペースト、コピー履歴、テキスト貼り付け、クリップボード管理、貼り付けキーボード、キーボードショートカット、スニペット",
+      "rejectedReplacementKeywords": "クリップボード,テンプレート,返信,ショートカット,フレーズ,メール,メッセージ,プロンプト,整理,時短,文章,コピペ",
+      "finalKeywords": "コピー＆ペースト,コピー履歴,テキスト貼り付け,クリップボード管理,貼り付けキーボード,キーボードショートカット,スニペット",
+      "termsAddedVersusPublished": [],
+      "termsRemovedVersusPublished": [],
+      "subtitleRestored": "テキスト管理＆貼り付けキーボード",
+      "subtitleReplaced": "定型文を保存、キーボードですぐ貼り付け"
+    },
+    {
+      "locale": "pt-BR",
+      "publishedKeywords": "copiar colar, histórico copiar, colar texto, gerenciador clipboard, teclado colar, atalhos, snippet",
+      "rejectedReplacementKeywords": "área,transferência,modelo,resposta,atalho,frase,email,mensagem,prompt,organizar,rápido,produtividade",
+      "finalKeywords": "copiar colar,histórico copiar,colar texto,gerenciador clipboard,teclado colar,atalhos,snippet",
+      "termsAddedVersusPublished": [],
+      "termsRemovedVersusPublished": [],
+      "subtitleRestored": "Teclado p/ texto salvo",
+      "subtitleReplaced": "Textos e teclado de respostas"
+    },
+    {
+      "locale": "pt-PT",
+      "publishedKeywords": "copiar colar, histórico copiar, colar texto, gerenciador clipboard, teclado colar, atalhos, snippet",
+      "rejectedReplacementKeywords": "área,transferência,modelo,resposta,atalho,frase,email,mensagem,prompt,organizar,rápido,produtividade",
+      "finalKeywords": "copiar colar,histórico copiar,colar texto,gerenciador clipboard,teclado colar,atalhos,snippet",
+      "termsAddedVersusPublished": [],
+      "termsRemovedVersusPublished": [],
+      "subtitleRestored": "Teclado p/ texto salvo",
+      "subtitleReplaced": "Textos e teclado de respostas"
+    },
+    {
+      "locale": "es-ES",
+      "publishedKeywords": "copiar pegar, historial copiar, pegar texto, portapapeles, teclado pegar, accesos, snippet",
+      "rejectedReplacementKeywords": "portapapeles,plantilla,respuesta,atajo,frase,correo,mensaje,prompt,organizar,rápido,productividad",
+      "finalKeywords": "copiar pegar,historial copiar,pegar texto,portapapeles,teclado pegar,accesos,snippet",
+      "termsAddedVersusPublished": [],
+      "termsRemovedVersusPublished": [],
+      "subtitleRestored": "Gestor de texto y pegar",
+      "subtitleReplaced": "Textos y teclado de respuestas"
+    },
+    {
+      "locale": "es-MX",
+      "publishedKeywords": "copiar pegar, historial copiar, pegar texto, portapapeles, teclado pegar, accesos, snippet",
+      "rejectedReplacementKeywords": "portapapeles,plantilla,respuesta,atajo,frase,correo,mensaje,prompt,organizar,rápido,productividad",
+      "finalKeywords": "copiar pegar,historial copiar,pegar texto,portapapeles,teclado pegar,accesos,snippet",
+      "termsAddedVersusPublished": [],
+      "termsRemovedVersusPublished": [],
+      "subtitleRestored": "Gestor de texto y pegar",
+      "subtitleReplaced": "Textos y teclado de respuestas"
+    }
+  ],
+  "futureEvidenceNeeded": "Country-specific keyword popularity and organic rank observations, plus a saved before/after acquisition baseline. Preserve paid versus organic attribution limits. Do not claim causality from release-wide pre/post changes."
+}

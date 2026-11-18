@@ -1,0 +1,447 @@
+{
+  "en-US": {
+    "language": "en",
+    "subtitle": "Text manager & paste keyboard",
+    "keywords": "copy paste,copy history,paste text,clipboard manager,paste keyboard,keyboard shortcuts,snippet",
+    "promotionalText": "Keep useful text ready to copy and paste. Save replies, links, and prompts, then reach them from your keyboard or widgets. Now with improved iPhone Duo layouts.",
+    "releaseNotes": "Snippeta 2.10 brings a better fit for iPhone Duo and iPad.\n\n- Enjoy full-width screens with controls that stay clear of the camera and window controls.\n- Browse and edit more comfortably as you fold, rotate, or resize your display.\n- See clearer keyboard and widget help previews.\n- Fixed widget crashes when no group is selected or a group has no snippets.",
+    "headlines": [
+      "Stop typing the\nsame thing.",
+      "Paste without\nswitching apps.",
+      "Keep snippets tidy.\nNest groups with Pro.",
+      "Find it.\nPaste it.",
+      "One tap.\nYour words.",
+      "More room\nfor your words."
+    ],
+    "captions": [
+      "Save replies, links, and everyday text.",
+      "Your saved text. Right on your keyboard.",
+      "Groups for everything you use again.",
+      "Search your saved text in seconds.",
+      "Useful text, right on your Home Screen.",
+      "A comfortable fit for both Duo displays."
+    ],
+    "proNote": "Nested groups require Snippeta Pro.",
+    "groups": [
+      "Everyday replies",
+      "Work essentials",
+      "Favorite prompts"
+    ],
+    "titles": [
+      "Thanks for reaching out",
+      "Let's find a time",
+      "A quick follow-up",
+      "My meeting link",
+      "A friendly introduction",
+      "Summarize clearly"
+    ],
+    "contents": [
+      "Thanks for reaching out! I received your message and will get back to you soon.",
+      "I'd love to chat. What time works best for you this week?",
+      "Hi! Just following up on my last message. Let me know if you have any questions.",
+      "Pick a time that works for you: https://example.com/meet",
+      "Hi, I'm Alex. It's great to meet you! I'd love to hear more about what you're working on.",
+      "Summarize the text below in three clear points. Keep the meaning and use simple language."
+    ],
+    "search": "time",
+    "termsLabel": "Terms of Use (EULA)",
+    "description": "Save the text you use again and again. Snippeta keeps your replies, links, email templates, and prompts organized and ready to copy or paste.\n\nCOPY AND PASTE FASTER\n- Copy a saved snippet with one tap.\n- Paste saved text using the Snippeta keyboard in apps that support custom keyboards.\n- Reach your snippets from Home Screen widgets.\n- Search titles and content to find what you need.\n\nKEEP YOUR TEXT ORGANIZED\n- Create groups and arrange snippets your way.\n- Write and edit snippets up to 5,000 characters long.\n- Save snippets on your device, including for offline use.\n- Export and import library backups.\n- Choose themes and light or dark appearance.\n\nSNIPPETA PRO\nAn optional subscription unlocks cloud sync and backup, access to your cloud snippets on multiple devices, nested groups, and Pro themes. Cloud features require an account.\n\nDesigned for iPhone and iPad, with improved full-width layouts for both iPhone Duo displays.",
+    "groupTitles": [
+      "A warm thank-you",
+      "Checking in",
+      "Meet Alex",
+      "Happy to help",
+      "Keep in touch"
+    ]
+  },
+  "fr-FR": {
+    "language": "fr",
+    "subtitle": "Gestion texte & clavier coller",
+    "keywords": "copier coller,historique copier,coller texte,gestion presse-papiers,clavier,raccourcis,snippe",
+    "promotionalText": "Gardez vos textes utiles à portée de main : réponses, liens et prompts, accessibles depuis le clavier ou les widgets. Interface améliorée sur iPhone Duo.",
+    "releaseNotes": "Snippeta 2.10 s'adapte mieux à l'iPhone Duo et à l'iPad.\n\n- Profitez d'écrans pleine largeur, avec des commandes qui restent à l'écart de la caméra et des commandes de fenêtre.\n- Consultez et modifiez vos textes plus confortablement lorsque vous pliez, faites pivoter ou redimensionnez l'écran.\n- Découvrez des aperçus d'aide plus clairs pour le clavier et les widgets.\n- Correction de plantages des widgets lorsqu'aucun groupe n'est sélectionné ou qu'un groupe ne contient aucun extrait.",
+    "headlines": [
+      "Ne retapez plus\nles mêmes mots.",
+      "Collez sans\nchanger d’app.",
+      "Textes bien rangés.\nSous-groupes Pro.",
+      "Trouvez.\nCollez.",
+      "Un toucher.\nVos mots.",
+      "Plus de place\npour vos mots."
+    ],
+    "captions": [
+      "Enregistrez réponses, liens et textes utiles.",
+      "Vos textes enregistrés, sur votre clavier.",
+      "Un groupe pour chaque besoin.",
+      "Recherchez vos textes en un instant.",
+      "Vos textes utiles sur l'écran d'accueil.",
+      "À l'aise sur les deux écrans du Duo."
+    ],
+    "proNote": "Les sous-groupes nécessitent Snippeta Pro.",
+    "groups": [
+      "Réponses du quotidien",
+      "Au travail",
+      "Prompts favoris"
+    ],
+    "titles": [
+      "Merci pour votre message",
+      "Trouvons un créneau",
+      "Un petit suivi",
+      "Mon lien de rendez-vous",
+      "Faisons connaissance",
+      "Un résumé clair"
+    ],
+    "contents": [
+      "Merci pour votre message ! Je l'ai bien reçu et je vous répondrai bientôt.",
+      "Avec plaisir ! Quel créneau vous conviendrait cette semaine ?",
+      "Bonjour ! Je reviens vers vous au sujet de mon dernier message. N'hésitez pas si vous avez des questions.",
+      "Choisissez le créneau qui vous convient : https://example.com/rencontre",
+      "Bonjour, je m'appelle Alex. Ravi de faire votre connaissance ! J'aimerais en savoir plus sur votre projet.",
+      "Résumez le texte ci-dessous en trois points clairs. Gardez le sens et utilisez des mots simples."
+    ],
+    "search": "créneau",
+    "termsLabel": "Conditions d'utilisation (EULA)",
+    "description": "Gardez les textes que vous utilisez souvent à portée de main. Snippeta organise vos réponses, liens, modèles d'e-mails et prompts pour les copier ou les coller rapidement.\n\nCOPIEZ ET COLLEZ PLUS VITE\n- Copiez un extrait d'un simple toucher.\n- Collez vos textes avec le clavier Snippeta dans les apps compatibles avec les claviers tiers.\n- Accédez à vos extraits depuis les widgets de l'écran d'accueil.\n- Recherchez dans les titres et les textes.\n\nORGANISEZ VOS TEXTES\n- Créez des groupes et classez vos extraits.\n- Rédigez des extraits de 5 000 caractères maximum.\n- Enregistrez vos extraits sur l'appareil pour les utiliser hors ligne.\n- Exportez et importez des sauvegardes de votre bibliothèque.\n- Choisissez un thème et une apparence claire ou sombre.\n\nSNIPPETA PRO\nUn abonnement facultatif débloque la synchronisation et la sauvegarde dans le cloud, l'accès à vos extraits cloud sur plusieurs appareils, les sous-groupes et les thèmes Pro. Les fonctions cloud nécessitent un compte.\n\nConçu pour iPhone et iPad, avec des écrans pleine largeur améliorés pour les deux écrans de l'iPhone Duo.",
+    "groupTitles": [
+      "Un grand merci",
+      "Prenons des nouvelles",
+      "Voici Alex",
+      "Avec plaisir",
+      "Restons en contact"
+    ]
+  },
+  "fr-CA": {
+    "inherits": "fr-FR",
+    "subtitle": "Gestion texte & clavier coller",
+    "promotionalText": "Gardez vos textes utiles à portée de main : réponses, liens et prompts, accessibles depuis le clavier ou les widgets. Interface améliorée sur iPhone Duo.",
+    "titles": [
+      "Merci pour votre message",
+      "Trouvons un moment",
+      "Un petit suivi",
+      "Mon lien de rencontre",
+      "Faisons connaissance",
+      "Un résumé clair"
+    ],
+    "contents": [
+      "Merci pour votre message ! Je l'ai bien reçu et je vous répondrai bientôt.",
+      "Avec plaisir ! Quel moment vous conviendrait cette semaine ?",
+      "Bonjour ! Je fais un suivi de mon dernier message. N'hésitez pas si vous avez des questions.",
+      "Choisissez le moment qui vous convient : https://example.com/rencontre",
+      "Bonjour, je m'appelle Alex. Ravi de faire votre connaissance ! J'aimerais en savoir plus sur votre projet.",
+      "Résumez le texte ci-dessous en trois points clairs. Gardez le sens et utilisez des mots simples."
+    ],
+    "search": "moment",
+    "headlines": [
+      "Ne retapez plus\nles mêmes mots.",
+      "Collez sans\nchanger d’app.",
+      "Textes bien rangés.\nSous-groupes Pro.",
+      "Trouvez.\nCollez.",
+      "Un toucher.\nVos mots.",
+      "Plus de place\npour vos mots."
+    ],
+    "keywords": "copier coller,historique copier,coller texte,gestion presse-papiers,clavier,raccourcis,snippe"
+  },
+  "de-DE": {
+    "language": "de",
+    "subtitle": "Textmanager & einfügetastatur",
+    "keywords": "kopieren einfügen,kopierverlauf,text einfügen,zwischenablage,tastatur,shortcuts,snippet",
+    "promotionalText": "Antworten, Links und Prompts immer griffbereit: über deine Tastatur oder Widgets. Jetzt mit verbesserten Layouts für das iPhone Duo.",
+    "releaseNotes": "Snippeta 2.10 passt sich besser an iPhone Duo und iPad an.\n\n- Nutze die volle Bildschirmbreite. Bedienelemente bleiben frei von Kamera und Fenstersteuerung.\n- Durchsuche und bearbeite deine Texte bequemer beim Falten, Drehen oder Ändern der Fenstergröße.\n- Verbesserte Vorschauen in der Hilfe für Tastatur und Widgets.\n- Widget-Abstürze behoben, wenn keine Gruppe ausgewählt ist oder eine Gruppe keine Textbausteine enthält.",
+    "headlines": [
+      "Nicht immer\nneu tippen.",
+      "Einfügen, ohne\ndie App zu wechseln.",
+      "Alles gut sortiert.\nUntergruppen mit Pro.",
+      "Finden.\nEinfügen.",
+      "Ein Tipp.\nDeine Worte.",
+      "Mehr Platz\nfür deine Worte."
+    ],
+    "captions": [
+      "Antworten, Links und Alltagstexte speichern.",
+      "Gespeicherte Texte direkt in deiner Tastatur.",
+      "Für jeden Zweck die passende Gruppe.",
+      "Gespeicherte Texte im Handumdrehen finden.",
+      "Nützliche Texte direkt auf dem Home-Bildschirm.",
+      "Passend für beide Displays des Duo."
+    ],
+    "proNote": "Untergruppen erfordern Snippeta Pro.",
+    "groups": [
+      "Alltägliche Antworten",
+      "Für die Arbeit",
+      "Lieblingsprompts"
+    ],
+    "titles": [
+      "Danke für deine Nachricht",
+      "Einen Termin finden",
+      "Kurz nachgefragt",
+      "Mein Terminlink",
+      "Eine nette Vorstellung",
+      "Klar zusammenfassen"
+    ],
+    "contents": [
+      "Danke für deine Nachricht! Sie ist angekommen und ich melde mich bald bei dir.",
+      "Ich freue mich auf unser Gespräch. Welcher Termin passt dir diese Woche?",
+      "Hallo! Ich wollte wegen meiner letzten Nachricht nachfragen. Sag Bescheid, wenn du Fragen hast.",
+      "Wähle einen passenden Termin: https://example.com/termin",
+      "Hallo, ich bin Alex. Schön, dich kennenzulernen! Erzähl mir gern mehr über dein Projekt.",
+      "Fasse den folgenden Text in drei klaren Punkten zusammen. Behalte die Bedeutung bei und verwende einfache Sprache."
+    ],
+    "search": "Termin",
+    "termsLabel": "Nutzungsbedingungen (EULA)",
+    "description": "Speichere Texte, die du immer wieder brauchst. Snippeta hält Antworten, Links, E-Mail-Vorlagen und Prompts übersichtlich zum Kopieren und Einfügen bereit.\n\nSCHNELLER KOPIEREN UND EINFÜGEN\n- Kopiere einen Textbaustein mit einem Tipp.\n- Füge gespeicherte Texte mit der Snippeta-Tastatur in Apps ein, die eigene Tastaturen unterstützen.\n- Greife über Widgets auf dem Home-Bildschirm auf deine Texte zu.\n- Suche in Titeln und Inhalten.\n\nTEXTE ÜBERSICHTLICH ORDNEN\n- Erstelle Gruppen und ordne deine Textbausteine.\n- Schreibe Texte mit bis zu 5.000 Zeichen.\n- Speichere Texte auf dem Gerät und nutze sie offline.\n- Exportiere und importiere Sicherungen deiner Bibliothek.\n- Wähle Designs sowie eine helle oder dunkle Darstellung.\n\nSNIPPETA PRO\nEin optionales Abonnement schaltet Cloud-Synchronisierung und Sicherung, Zugriff auf Cloud-Texte auf mehreren Geräten, Untergruppen und Pro-Designs frei. Cloud-Funktionen erfordern ein Konto.\n\nFür iPhone und iPad entwickelt, mit verbesserten Layouts über die volle Breite beider Displays des iPhone Duo.",
+    "groupTitles": [
+      "Ein herzliches Danke",
+      "Kurz nachgefragt",
+      "Das ist Alex",
+      "Gern geschehen",
+      "In Kontakt bleiben"
+    ]
+  },
+  "ja": {
+    "language": "ja",
+    "subtitle": "テキスト管理＆貼り付けキーボード",
+    "keywords": "コピー＆ペースト,コピー履歴,テキスト貼り付け,クリップボード管理,貼り付けキーボード,キーボードショートカット,スニペット",
+    "promotionalText": "よく使う返信、リンク、プロンプトを保存して、キーボードやウィジェットからすぐに利用。iPhone Duoの画面レイアウトも改善しました。",
+    "releaseNotes": "Snippeta 2.10では、iPhone DuoとiPadでさらに使いやすくなりました。\n\n- 画面の幅を活かしたレイアウトに改善。カメラやウィンドウ操作ボタンを避けて各操作を配置します。\n- 折りたたみ、回転、画面サイズの変更時も、テキストを快適に閲覧・編集できます。\n- キーボードとウィジェットのヘルプ内プレビューを見やすくしました。\n- グループが未選択の場合や、グループ内にテキストがない場合にウィジェットがクラッシュする問題を修正しました。",
+    "headlines": [
+      "同じ文章を\n何度も打たない。",
+      "アプリを切り替えず\nそのまま貼り付け。",
+      "文章をすっきり整理。\nProでグループを階層化。",
+      "見つけて、\nすぐ貼り付け。",
+      "ワンタップで、\nいつもの言葉。",
+      "文章に、\nもっと広い画面を。"
+    ],
+    "captions": [
+      "返信もリンクも、まとめて保存。",
+      "保存した文章をキーボードから。",
+      "用途ごとのグループで見やすく。",
+      "保存した文章をすばやく検索。",
+      "ホーム画面から、いつもの文章へ。",
+      "Duoのどちらの画面にもフィット。"
+    ],
+    "proNote": "サブグループにはSnippeta Proが必要です。",
+    "groups": [
+      "いつもの返信",
+      "仕事で使う文章",
+      "お気に入りのプロンプト"
+    ],
+    "titles": [
+      "ご連絡ありがとうございます",
+      "日程のご相談",
+      "その後のご確認",
+      "予約用リンク",
+      "はじめまして",
+      "わかりやすく要約"
+    ],
+    "contents": [
+      "ご連絡ありがとうございます。メッセージを確認しました。近日中にお返事いたします。",
+      "ぜひお話しできればと思います。今週、ご都合のよい日程を教えていただけますか？",
+      "こんにちは。先日お送りしたメッセージについて、その後いかがでしょうか。ご質問がありましたらお知らせください。",
+      "ご都合のよい日程をお選びください：https://example.com/meet",
+      "はじめまして、アレックスです。お会いできてうれしいです。取り組まれていることをぜひ教えてください。",
+      "以下の文章を3つの要点にまとめてください。意味を保ち、わかりやすい言葉を使ってください。"
+    ],
+    "search": "日程",
+    "termsLabel": "利用規約（EULA）",
+    "description": "何度も使う文章を、すぐ使える場所に。Snippetaなら、返信、リンク、メールのテンプレート、プロンプトを整理して保存し、すばやくコピー・貼り付けできます。\n\nコピーと貼り付けをもっと手軽に\n- 保存したテキストをワンタップでコピー。\n- カスタムキーボードに対応するアプリで、Snippetaキーボードから貼り付け。\n- ホーム画面のウィジェットからテキストにアクセス。\n- タイトルと本文を検索。\n\n使いやすく整理\n- グループを作成し、テキストを好きな順番に整理。\n- 最大5,000文字のテキストを作成・編集。\n- 端末に保存したテキストはオフラインでも利用可能。\n- ライブラリのバックアップをエクスポート・インポート。\n- テーマやライト・ダーク表示を選択。\n\nSNIPPETA PRO\n任意のサブスクリプションで、クラウド同期とバックアップ、複数端末からのクラウドテキストへのアクセス、サブグループ、Proテーマを利用できます。クラウド機能にはアカウントが必要です。\n\niPhoneとiPadに対応。iPhone Duoの両画面で幅を活かせるレイアウトに改善しました。",
+    "groupTitles": [
+      "心からのお礼",
+      "その後いかがですか",
+      "アレックスの紹介",
+      "お手伝いします",
+      "またご連絡ください"
+    ]
+  },
+  "pt-BR": {
+    "language": "pt",
+    "subtitle": "Teclado p/ texto salvo",
+    "keywords": "copiar colar,histórico copiar,colar texto,gerenciador clipboard,teclado colar,atalhos,snippet",
+    "promotionalText": "Tenha respostas, links e prompts sempre à mão, no teclado ou nos widgets. Agora com layouts melhorados para as duas telas do iPhone Duo.",
+    "releaseNotes": "O Snippeta 2.10 se adapta ainda melhor ao iPhone Duo e ao iPad.\n\n- Aproveite telas com largura total e controles que não ficam sob a câmera nem os controles da janela.\n- Navegue e edite com mais conforto ao dobrar, girar ou redimensionar a tela.\n- Veja prévias mais claras na ajuda do teclado e dos widgets.\n- Corrigimos falhas nos widgets quando nenhum grupo está selecionado ou quando o grupo não tem trechos.",
+    "headlines": [
+      "Chega de digitar\nsempre a mesma coisa.",
+      "Cole sem\ntrocar de app.",
+      "Textos organizados.\nSubgrupos com Pro.",
+      "Encontre.\nCole.",
+      "Um toque.\nSuas palavras.",
+      "Mais espaço\npara suas palavras."
+    ],
+    "captions": [
+      "Salve respostas, links e textos do dia a dia.",
+      "Seus textos salvos, direto no teclado.",
+      "Um grupo para cada necessidade.",
+      "Busque seus textos em segundos.",
+      "Textos úteis direto na Tela de Início.",
+      "Conforto nas duas telas do Duo."
+    ],
+    "proNote": "Subgrupos exigem o Snippeta Pro.",
+    "groups": [
+      "Respostas do dia a dia",
+      "Essenciais do trabalho",
+      "Prompts favoritos"
+    ],
+    "titles": [
+      "Obrigado pela mensagem",
+      "Vamos marcar um horário",
+      "Um rápido acompanhamento",
+      "Meu link de reunião",
+      "Uma breve apresentação",
+      "Um resumo claro"
+    ],
+    "contents": [
+      "Obrigado pela mensagem! Recebi seu contato e responderei em breve.",
+      "Vou adorar conversar. Qual horário funciona melhor para você nesta semana?",
+      "Olá! Estou retomando minha última mensagem. Se tiver alguma dúvida, é só me avisar.",
+      "Escolha o melhor horário para você: https://example.com/reuniao",
+      "Olá, sou Alex. Prazer em conhecer você! Adoraria saber mais sobre seu projeto.",
+      "Resuma o texto abaixo em três pontos claros. Preserve o sentido e use uma linguagem simples."
+    ],
+    "search": "horário",
+    "termsLabel": "Termos de Uso (EULA)",
+    "description": "Salve os textos que você usa sempre. O Snippeta organiza respostas, links, modelos de e-mail e prompts para copiar ou colar rapidamente.\n\nCOPIE E COLE MAIS RÁPIDO\n- Copie um trecho com um toque.\n- Cole textos salvos com o teclado Snippeta em apps compatíveis com teclados personalizados.\n- Acesse seus trechos pelos widgets da Tela de Início.\n- Busque nos títulos e no conteúdo.\n\nORGANIZE SEUS TEXTOS\n- Crie grupos e organize os trechos do seu jeito.\n- Escreva e edite trechos com até 5.000 caracteres.\n- Salve textos no dispositivo para usar também offline.\n- Exporte e importe backups da biblioteca.\n- Escolha temas e aparência clara ou escura.\n\nSNIPPETA PRO\nUma assinatura opcional libera sincronização e backup na nuvem, acesso aos seus trechos da nuvem em vários dispositivos, subgrupos e temas Pro. Os recursos da nuvem exigem uma conta.\n\nFeito para iPhone e iPad, com layouts melhorados que aproveitam toda a largura das duas telas do iPhone Duo.",
+    "groupTitles": [
+      "Um grande obrigado",
+      "Como estão as coisas?",
+      "Conheça Alex",
+      "Conte comigo",
+      "Vamos manter contato"
+    ]
+  },
+  "pt-PT": {
+    "inherits": "pt-BR",
+    "subtitle": "Teclado p/ texto salvo",
+    "promotionalText": "Tenha respostas, ligações e prompts sempre à mão, no teclado ou nos widgets. Agora com disposições melhoradas para os dois ecrãs do iPhone Duo.",
+    "releaseNotes": "O Snippeta 2.10 adapta-se ainda melhor ao iPhone Duo e ao iPad.\n\n- Aproveite toda a largura dos ecrãs, com controlos afastados da câmara e dos controlos da janela.\n- Consulte e edite com mais conforto ao dobrar, rodar ou redimensionar o ecrã.\n- Veja pré-visualizações mais claras na ajuda do teclado e dos widgets.\n- Corrigimos falhas nos widgets quando não há um grupo selecionado ou quando o grupo não tem excertos.",
+    "headlines": [
+      "Não escreva sempre\na mesma coisa.",
+      "Cole sem\nmudar de app.",
+      "Textos organizados.\nSubgrupos com Pro.",
+      "Encontre.\nCole.",
+      "Um toque.\nAs suas palavras.",
+      "Mais espaço\npara as suas palavras."
+    ],
+    "captions": [
+      "Guarde respostas, ligações e textos úteis.",
+      "Os seus textos guardados, no teclado.",
+      "Um grupo para cada necessidade.",
+      "Pesquise os seus textos em segundos.",
+      "Textos úteis no ecrã principal.",
+      "Conforto nos dois ecrãs do Duo."
+    ],
+    "proNote": "Os subgrupos requerem o Snippeta Pro.",
+    "groups": [
+      "Respostas do dia a dia",
+      "Essenciais de trabalho",
+      "Prompts favoritos"
+    ],
+    "titles": [
+      "Obrigado pela mensagem",
+      "Vamos combinar uma hora",
+      "Um breve seguimento",
+      "A minha ligação de reunião",
+      "Uma breve apresentação",
+      "Um resumo claro"
+    ],
+    "contents": [
+      "Obrigado pela mensagem! Já a recebi e responderei em breve.",
+      "Terei todo o gosto em conversar. Qual é a melhor hora para si esta semana?",
+      "Olá! Gostaria de dar seguimento à minha última mensagem. Se tiver alguma dúvida, diga-me.",
+      "Escolha a melhor hora para si: https://example.com/reuniao",
+      "Olá, sou o Alex. Muito gosto em conhecê-lo! Gostaria de saber mais sobre o seu projeto.",
+      "Resuma o texto abaixo em três pontos claros. Mantenha o sentido e utilize uma linguagem simples."
+    ],
+    "search": "hora",
+    "description": "Guarde os textos que utiliza com frequência. O Snippeta organiza respostas, ligações, modelos de e-mail e prompts para copiar ou colar rapidamente.\n\nCOPIE E COLE MAIS DEPRESSA\n- Copie um excerto com um toque.\n- Cole textos guardados com o teclado Snippeta em apps compatíveis com teclados personalizados.\n- Aceda aos seus excertos pelos widgets do ecrã principal.\n- Pesquise nos títulos e no conteúdo.\n\nORGANIZE OS SEUS TEXTOS\n- Crie grupos e organize os excertos à sua maneira.\n- Escreva e edite excertos com até 5 000 caracteres.\n- Guarde textos no dispositivo para utilizar também offline.\n- Exporte e importe cópias de segurança da biblioteca.\n- Escolha temas e uma apresentação clara ou escura.\n\nSNIPPETA PRO\nUma assinatura opcional permite sincronização e cópia de segurança na nuvem, acesso aos seus excertos da nuvem em vários dispositivos, subgrupos e temas Pro. As funcionalidades da nuvem requerem uma conta.\n\nCriado para iPhone e iPad, com disposições melhoradas que aproveitam toda a largura dos dois ecrãs do iPhone Duo.",
+    "groupTitles": [
+      "Muito obrigado",
+      "Como estão as coisas?",
+      "Conheça o Alex",
+      "Conte comigo",
+      "Vamos manter o contacto"
+    ],
+    "keywords": "copiar colar,histórico copiar,colar texto,gerenciador clipboard,teclado colar,atalhos,snippet"
+  },
+  "es-ES": {
+    "language": "es",
+    "subtitle": "Gestor de texto y pegar",
+    "keywords": "copiar pegar,historial copiar,pegar texto,portapapeles,teclado pegar,accesos,snippet",
+    "promotionalText": "Ten tus respuestas, enlaces y prompts a mano desde el teclado o los widgets. Ahora con diseños mejorados para las dos pantallas del iPhone Duo.",
+    "releaseNotes": "Snippeta 2.10 se adapta mejor al iPhone Duo y al iPad.\n\n- Disfruta de pantallas a todo lo ancho, con controles que quedan libres de la cámara y los controles de ventana.\n- Consulta y edita con más comodidad al plegar, girar o cambiar el tamaño de la pantalla.\n- Vistas previas más claras en la ayuda del teclado y los widgets.\n- Corregidos cierres inesperados de los widgets cuando no hay un grupo seleccionado o el grupo no contiene fragmentos.",
+    "headlines": [
+      "Deja de escribir\nsiempre lo mismo.",
+      "Pega sin\ncambiar de app.",
+      "Textos organizados.\nSubgrupos con Pro.",
+      "Encuentra.\nPega.",
+      "Un toque.\nTus palabras.",
+      "Más espacio\npara tus palabras."
+    ],
+    "captions": [
+      "Guarda respuestas, enlaces y textos útiles.",
+      "Tus textos guardados, desde el teclado.",
+      "Un grupo para cada necesidad.",
+      "Busca tus textos en segundos.",
+      "Textos útiles en tu pantalla de inicio.",
+      "Comodidad en las dos pantallas del Duo."
+    ],
+    "proNote": "Los subgrupos requieren Snippeta Pro.",
+    "groups": [
+      "Respuestas cotidianas",
+      "Esenciales de trabajo",
+      "Prompts favoritos"
+    ],
+    "titles": [
+      "Gracias por tu mensaje",
+      "Busquemos un momento",
+      "Un breve seguimiento",
+      "Mi enlace para reuniones",
+      "Una breve presentación",
+      "Un resumen claro"
+    ],
+    "contents": [
+      "¡Gracias por tu mensaje! Lo he recibido y te responderé pronto.",
+      "Me encantaría hablar contigo. ¿Qué momento te viene mejor esta semana?",
+      "¡Hola! Quería dar seguimiento a mi último mensaje. Si tienes alguna pregunta, dímelo.",
+      "Elige el momento que mejor te venga: https://example.com/reunion",
+      "Hola, soy Alex. ¡Encantado de conocerte! Me gustaría saber más sobre tu proyecto.",
+      "Resume el siguiente texto en tres puntos claros. Mantén el significado y utiliza un lenguaje sencillo."
+    ],
+    "search": "momento",
+    "termsLabel": "Términos de uso (EULA)",
+    "description": "Guarda los textos que usas una y otra vez. Snippeta organiza tus respuestas, enlaces, plantillas de correo y prompts para copiarlos o pegarlos rápidamente.\n\nCOPIA Y PEGA MÁS RÁPIDO\n- Copia un fragmento con un toque.\n- Pega textos guardados con el teclado Snippeta en apps compatibles con teclados personalizados.\n- Accede a tus fragmentos desde los widgets de la pantalla de inicio.\n- Busca en los títulos y el contenido.\n\nORGANIZA TUS TEXTOS\n- Crea grupos y ordena tus fragmentos a tu gusto.\n- Escribe y edita fragmentos de hasta 5000 caracteres.\n- Guarda textos en el dispositivo para usarlos también sin conexión.\n- Exporta e importa copias de seguridad de tu biblioteca.\n- Elige temas y apariencia clara u oscura.\n\nSNIPPETA PRO\nUna suscripción opcional desbloquea la sincronización y las copias de seguridad en la nube, el acceso a tus fragmentos de la nube desde varios dispositivos, los subgrupos y los temas Pro. Las funciones de la nube requieren una cuenta.\n\nDiseñado para iPhone y iPad, con diseños mejorados que aprovechan todo el ancho de las dos pantallas del iPhone Duo.",
+    "groupTitles": [
+      "Muchas gracias",
+      "¿Cómo va todo?",
+      "Te presento a Alex",
+      "Cuenta conmigo",
+      "Sigamos en contacto"
+    ]
+  },
+  "es-MX": {
+    "inherits": "es-ES",
+    "titles": [
+      "Gracias por tu mensaje",
+      "Busquemos un horario",
+      "Un breve seguimiento",
+      "Mi enlace para reuniones",
+      "Una breve presentación",
+      "Un resumen claro"
+    ],
+    "contents": [
+      "¡Gracias por tu mensaje! Lo recibí y te responderé pronto.",
+      "Me encantaría platicar contigo. ¿Qué horario te funciona mejor esta semana?",
+      "¡Hola! Quería dar seguimiento a mi último mensaje. Si tienes alguna pregunta, avísame.",
+      "Elige el horario que mejor te funcione: https://example.com/reunion",
+      "Hola, soy Alex. ¡Qué gusto conocerte! Me gustaría saber más sobre tu proyecto.",
+      "Resume el siguiente texto en tres puntos claros. Conserva el significado y usa un lenguaje sencillo."
+    ],
+    "search": "horario",
+    "headlines": [
+      "Deja de escribir\nsiempre lo mismo.",
+      "Pega sin\ncambiar de app.",
+      "Textos organizados.\nSubgrupos con Pro.",
+      "Encuentra.\nPega.",
+      "Un toque.\nTus palabras.",
+      "Más espacio\npara tus palabras."
+    ],
+    "keywords": "copiar pegar,historial copiar,pegar texto,portapapeles,teclado pegar,accesos,snippet",
+    "subtitle": "Gestor de texto y pegar"
+  }
+}

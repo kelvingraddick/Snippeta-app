@@ -1,0 +1,311 @@
+{
+  "status": "Thirteen data types published, including linked Device ID analytics without tracking. Approved public policy including identifiers is live.",
+  "baselineSource": "https://apps.apple.com/us/app/snippeta-copy-manage-paste/id1282250868",
+  "candidateDeclarations": [
+    {
+      "type": "Name",
+      "linked": true,
+      "purposes": [
+        "App Functionality"
+      ],
+      "evidence": [
+        "screens/RegisterScreen.js: registration sends first_name and last_name to the account API"
+      ],
+      "action": "Keep existing declaration"
+    },
+    {
+      "type": "Email Address",
+      "linked": true,
+      "purposes": [
+        "App Functionality"
+      ],
+      "evidence": [
+        "screens/RegisterScreen.js: account registration",
+        "App.js:169: email is explicitly assigned to Sentry user context"
+      ],
+      "action": "Keep; confirm diagnostic use is described"
+    },
+    {
+      "type": "Phone Number",
+      "linked": true,
+      "purposes": [
+        "App Functionality"
+      ],
+      "evidence": [
+        "screens/RegisterScreen.js: optional phone_number field sent to account API"
+      ],
+      "action": "Add if collected by the production account API"
+    },
+    {
+      "type": "User ID",
+      "linked": true,
+      "purposes": [
+        "App Functionality",
+        "Analytics"
+      ],
+      "evidence": [
+        "App.js:164-170: account ID passed to RevenueCat, OneSignal, Sentry, and Firebase Analytics"
+      ],
+      "action": "Add"
+    },
+    {
+      "type": "Purchase History",
+      "linked": true,
+      "purposes": [
+        "App Functionality",
+        "Analytics"
+      ],
+      "evidence": [
+        "App.js:164,183-184: RevenueCat logs in with the account ID",
+        "RevenueCat SDK privacy manifest in the uploaded archive declares purchase history"
+      ],
+      "action": "Add; RevenueCat explicitly requires purchase disclosure"
+    },
+    {
+      "type": "Product Interaction",
+      "linked": true,
+      "purposes": [
+        "Analytics"
+      ],
+      "evidence": [
+        "helpers/analytics.js: events and screen views",
+        "App.js:170: Firebase account user ID",
+        "OneSignal SDK privacy manifests in uploaded archive"
+      ],
+      "action": "Add"
+    },
+    {
+      "type": "Search History",
+      "linked": true,
+      "purposes": [
+        "Analytics"
+      ],
+      "evidence": [
+        "screens/SearchScreen.js:78: snippets_searched event includes the raw query",
+        "App.js:170: Firebase account user ID"
+      ],
+      "action": "Add, or remove raw search-query collection in a replacement build"
+    },
+    {
+      "type": "Other User Content",
+      "linked": true,
+      "purposes": [
+        "App Functionality"
+      ],
+      "evidence": [
+        "helpers/api.js: cloud snippet create, update, import, export and sync",
+        "App.js:54: Sentry screenshot attachments enabled"
+      ],
+      "action": "Add for optional account-linked cloud snippets; review diagnostic screenshot classification"
+    },
+    {
+      "type": "Crash Data",
+      "linked": true,
+      "purposes": [
+        "App Functionality",
+        "Analytics"
+      ],
+      "evidence": [
+        "App.js:48-56: enabled Sentry, performance traces and screenshots",
+        "App.js:169: Sentry user ID and email set explicitly"
+      ],
+      "action": "Review existing not-linked declaration because the app adds account context"
+    },
+    {
+      "type": "Performance Data",
+      "linked": true,
+      "purposes": [
+        "App Functionality",
+        "Analytics"
+      ],
+      "evidence": [
+        "App.js:55-56: interaction tracing and 5% trace sampling",
+        "Sentry SDK archive privacy manifest declares performance data"
+      ],
+      "action": "Add if retained with the assigned Sentry user context"
+    },
+    {
+      "type": "Other Diagnostic Data",
+      "linked": true,
+      "purposes": [
+        "App Functionality",
+        "Analytics"
+      ],
+      "evidence": [
+        "Sentry SDK archive privacy manifest",
+        "FirebaseInstallations SDK archive privacy manifest"
+      ],
+      "action": "Review linkage by provider and add where appropriate"
+    }
+  ],
+  "remainingVerification": [
+    "Firebase dashboard settings were inaccessible to the current Google account. Owner confirmed no advertising integrations or cross-app tracking.",
+    "No precise-location request found in source; linked OneSignalLocation alone does not demonstrate GPS collection."
+  ],
+  "guidance": [
+    "https://www.revenuecat.com/docs/platform-resources/apple-platform-resources/apple-app-privacy",
+    "https://firebase.google.com/docs/ios/app-store-data-collection",
+    "https://support.google.com/analytics/answer/10285841",
+    "https://docs.sentry.io/platforms/react-native/enriching-events/screenshots/",
+    "https://docs.sentry.io/platforms/react-native/data-management/data-collected/"
+  ],
+  "currentConnectAudit": {
+    "checkedAt": "2026-11-06T00:46:42.980895+00:00",
+    "publishedAge": "a few seconds",
+    "currentDeclarationsMatchLiveBaseline": false,
+    "allNinePrivacyURLsVerified": true,
+    "firebaseDashboard": "Project settings page reported project missing or no permission under the current browser account. No settings changed.",
+    "ownerTrackingAnswerPending": false,
+    "dataTypeCount": 13,
+    "additionalDeviceIDDeclarationPending": false
+  },
+  "ownerConfirmation": {
+    "confirmedAt": "2026-11-05T22:29:25.939297+00:00",
+    "advertisingIntegrations": false,
+    "crossAppTracking": false
+  },
+  "previousDeclarations": {
+    "linked": [
+      "Name",
+      "Email Address"
+    ],
+    "notLinked": [
+      "Crash Data: Other Purposes"
+    ]
+  },
+  "publishedDeclarations": [
+    {
+      "type": "Name",
+      "linked": true,
+      "tracking": false,
+      "purposes": [
+        "App Functionality"
+      ]
+    },
+    {
+      "type": "Email Address",
+      "linked": true,
+      "tracking": false,
+      "purposes": [
+        "App Functionality"
+      ]
+    },
+    {
+      "type": "Phone Number",
+      "linked": true,
+      "tracking": false,
+      "purposes": [
+        "App Functionality"
+      ]
+    },
+    {
+      "type": "Coarse Location",
+      "linked": true,
+      "tracking": false,
+      "purposes": [
+        "Analytics"
+      ]
+    },
+    {
+      "type": "Other User Content",
+      "linked": true,
+      "tracking": false,
+      "purposes": [
+        "App Functionality"
+      ]
+    },
+    {
+      "type": "Search History",
+      "linked": true,
+      "tracking": false,
+      "purposes": [
+        "Analytics"
+      ]
+    },
+    {
+      "type": "User ID",
+      "linked": true,
+      "tracking": false,
+      "purposes": [
+        "App Functionality",
+        "Analytics"
+      ]
+    },
+    {
+      "type": "Purchase History",
+      "linked": true,
+      "tracking": false,
+      "purposes": [
+        "App Functionality",
+        "Analytics"
+      ]
+    },
+    {
+      "type": "Product Interaction",
+      "linked": true,
+      "tracking": false,
+      "purposes": [
+        "Analytics"
+      ]
+    },
+    {
+      "type": "Crash Data",
+      "linked": true,
+      "tracking": false,
+      "purposes": [
+        "App Functionality"
+      ]
+    },
+    {
+      "type": "Performance Data",
+      "linked": true,
+      "tracking": false,
+      "purposes": [
+        "App Functionality"
+      ]
+    },
+    {
+      "type": "Other Diagnostic Data",
+      "linked": true,
+      "tracking": false,
+      "purposes": [
+        "App Functionality",
+        "Analytics"
+      ]
+    },
+    {
+      "type": "Device ID",
+      "linked": true,
+      "tracking": false,
+      "purposes": [
+        "Analytics"
+      ]
+    }
+  ],
+  "backendPhoneVerification": "Existing account registration endpoint inserts optional phone_number into the users record.",
+  "publicPolicyPublication": {
+    "publishedAt": "2026-11-05T23:27:43.970629+00:00",
+    "url": "https://www.snippeta.com/privacy-policy/",
+    "exactApprovedDraftMatch": true,
+    "sha256": "71c92100930cafc601709dc501b12ab7812b3e2667b23eee78101493d33ddaa7",
+    "previousPolicyBackup": "build/release-2.10/evidence/privacy-policy-before-identifier-addition.html",
+    "scope": "Only privacy-policy/index.html uploaded"
+  },
+  "publishedEvidence": "build/release-2.10/evidence/privacy-published-audit.txt",
+  "additionalIdentifierDisclosure": {
+    "type": "Device ID",
+    "purposes": [
+      "Analytics"
+    ],
+    "linked": true,
+    "tracking": false,
+    "evidence": [
+      "Uploaded archive Info.plist does not disable GOOGLE_ANALYTICS_IDFV_COLLECTION_ENABLED",
+      "Firebase Analytics documentation states IDFV collection is disabled only when the explicit flag is NO"
+    ],
+    "guidance": "https://firebase.google.com/docs/analytics/ios/configure-data-collection#disable_idfv_collection",
+    "status": "Published after explicit owner approval",
+    "publishedAt": "2026-11-06T00:46:42.980895+00:00",
+    "evidenceFile": "build/release-2.10/evidence/privacy-device-id-published.txt"
+  }
+}
