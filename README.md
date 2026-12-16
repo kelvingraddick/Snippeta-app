@@ -27,11 +27,23 @@ This is a [**React Native**](https://reactnative.dev) project, bootstrapped usin
 2. Run the following command to install the Node packages (*dependencies*)
 ```bash
 # using npm
-npm install
+npm ci --legacy-peer-deps
 
 # OR using Yarn
 yarn install
 ```
+
+### Local service configuration
+
+Dependency installation creates the files below from tracked examples when they are missing. `npm run setup:config` also creates missing files and preserves existing values.
+
+| Local file | What to add before building |
+| --- | --- |
+| `constants/appSettings.local.json` | Sentry DSN, RevenueCat Apple and Google SDK keys, and the OneSignal app ID |
+| `ios/GoogleService-Info.plist` | The Firebase Apple configuration for the Snippeta bundle ID. iOS and Mac Catalyst share this file. |
+| `android/app/google-services.json` | The Firebase Android configuration for the Snippeta application ID |
+
+Git ignores the local files. Keep another copy in your password manager for new checkouts or machines. Configure Sentry symbol and source map uploads through Sentry CLI credentials or the `SENTRY_AUTH_TOKEN` environment variable. [Sentry CLI configuration](https://cli.sentry.dev/configuration/)
 
 ## Step 2: Start the app
 
