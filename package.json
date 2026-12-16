@@ -6,7 +6,7 @@
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "lint": "eslint .",
-    "postinstall": "node scripts/setup-local-config.js && node scripts/patch-react-native-file-access.js && node scripts/patch-react-native-animated-image.js",
+    "postinstall": "node scripts/setup-local-config.js && node scripts/patch-react-native-file-access.js && node scripts/patch-react-native-animated-image.js && node scripts/align-react-native-android-toolchain.js",
     "setup:config": "node scripts/setup-local-config.js",
     "start": "react-native start",
     "test": "jest"

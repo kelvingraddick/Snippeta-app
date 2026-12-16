@@ -84,8 +84,8 @@ android {
         applicationId "com.wavelinkllc.snippeta"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 2801 // "{major}{minor}{patch}{build}"
-        versionName "2.8"
+        versionCode 21001
+        versionName "2.10"
     }
     signingConfigs {
         debug {
@@ -96,10 +96,11 @@ android {
         }
         release {
             if (project.hasProperty('SNIPPETA_UPLOAD_STORE_FILE')) {
+                def storePasswordProperty = providers.gradleProperty('SNIPPETA_UPLOAD_STORE_PASSWORD')
                 storeFile file(SNIPPETA_UPLOAD_STORE_FILE)
-                storePassword SNIPPETA_UPLOAD_STORE_PASSWORD
+                storePassword storePasswordProperty.orNull
                 keyAlias SNIPPETA_UPLOAD_KEY_ALIAS
-                keyPassword SNIPPETA_UPLOAD_KEY_PASSWORD
+                keyPassword providers.gradleProperty('SNIPPETA_UPLOAD_KEY_PASSWORD').orElse(storePasswordProperty).orNull
             }
         }
     }

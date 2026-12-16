@@ -4,8 +4,12 @@ import { LogLevel as ONESIGNAL_LOG_LEVEL } from 'react-native-onesignal';
 import localSettings from './appSettings.local.json';
 
 export const appSettings = {
-  VERSION_NUMBER: '2.10',
-  BUILD_NUMBER: Platform.constants?.isMacCatalyst ? 47 : 3,
+  VERSION_NUMBER: Platform.OS === 'ios' && !Platform.constants?.isMacCatalyst ? '2.10.1' : '2.10',
+  BUILD_NUMBER: Platform.select({
+    android: 21001,
+    ios: Platform.constants?.isMacCatalyst ? 48 : 4,
+    default: 4,
+  }),
   SENTRY_ENABLED: true,
   SENTRY_DSN_URL: localSettings.SENTRY_DSN_URL,
   REVENUE_CAT_APPLE_API_KEY: localSettings.REVENUE_CAT_APPLE_API_KEY,

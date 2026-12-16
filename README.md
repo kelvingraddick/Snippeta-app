@@ -102,10 +102,22 @@ Now that you have successfully run the app, you can modify and debug it.
 
 ### For Android
 
-**Prerequisite**: Follow the instructions here to set up upload key: https://reactnative.dev/docs/signed-apk-android
-1. Bump the version and/or build number in `~/android/app/build.gradle`
-2. Run `npx react-native build-android --mode=release` in the console
-3. The generated AAB can be found in `~/android/app/build/outputs/bundle/release/app-release.aab`, and is ready to be uploaded to Google Play, where it can be used as a release or beta test build
+Keep the Play upload keystore at `android/app/my-upload-key.keystore` and back up the encrypted keystore in private storage. Keep its password separately in a password manager. See the [React Native Android signing guide](https://reactnative.dev/docs/signed-apk-android).
+
+1. Bump the version and build number in `android/app/build.gradle`.
+2. On the Mac with the Snippeta upload password in Keychain, build the signed bundle from the repository root.
+
+   ```sh
+   (
+     upload_password=$(security find-generic-password -a "$USER" -s 'Snippeta Google Play upload keystore' -w) || exit 1
+     export ORG_GRADLE_PROJECT_SNIPPETA_UPLOAD_STORE_PASSWORD="$upload_password"
+     cd android && ./gradlew :app:bundleRelease
+   )
+   ```
+
+   Release machines can also provide `SNIPPETA_UPLOAD_STORE_PASSWORD` through local Gradle properties. Set `SNIPPETA_UPLOAD_KEY_PASSWORD` separately if the keystore uses a different key password.
+
+3. Upload `android/app/build/outputs/bundle/release/app-release.aab` to the intended Google Play track.
 
 ### For iOS
 
