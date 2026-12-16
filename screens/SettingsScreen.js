@@ -5,7 +5,6 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useFancyActionSheet } from 'react-native-fancy-action-sheet';
 import RevenueCatUI, { PAYWALL_RESULT } from "react-native-purchases-ui";
 import ReactNativeHapticFeedback from "react-native-haptic-feedback";
-import * as Sentry from '@sentry/react-native';
 import { useTranslation, Trans } from 'react-i18next';
 import i18n from 'i18next';
 import { changeLanguage, getDeviceLanguage } from '../helpers/i18n';
@@ -46,30 +45,26 @@ const SettingsScreen = ({ route, navigation }) => {
   const { showFancyActionSheet } = useFancyActionSheet();
 
   useEffect(() => {
-    getSubscriptionPackage();
     initializeLanguage();
     return () => {
       i18n.off('languageChanged', updateLanguage);
     };
   }, []);
 
-  const getSubscriptionPackage = async () => {
-    let subscriptionPackage;
-    try {
-      subscriptionPackage = await revenueCat.getPackage('default', '$rc_monthly');
-      let subscriptionPrice = subscriptionPackage?.product?.pricePerMonthString;
-      if (subscriptionPrice) {
-        setSubscriptionPrice(subscriptionPrice);
-        console.log('SettingsScreen.js -> getSubscriptionPackage: got subscription package with price:', subscriptionPrice);
-      } else {
-        throw new Error('Subscription object was null/undefined.');
-      }
-    } catch (error) {
-      console.error('SettingsScreen.js -> getSubscriptionPackage: Failed to load current subscription price: ' + error.message);
-      banner.showErrorMessage(readableErrorMessages.GET_PURCHASE_DATA_ERROR);
-      Sentry.captureException(error, { attachments: [{ filename: "subscriptionPackage.json", data: JSON.stringify(subscriptionPackage || {}), contentType: 'application/json' }] });
+  useEffect(() => {
+    if (subscription) {
+      setSubscriptionPrice(undefined);
+      return;
     }
-  };
+
+    let active = true;
+    revenueCat.getCurrentMonthlyPrice().then(price => {
+      if (active) { setSubscriptionPrice(price); }
+    }).catch(error => {
+      console.warn('SettingsScreen: Unable to load subscription price', error.message);
+    });
+    return () => { active = false; };
+  }, [subscription]);
 
   const initializeLanguage = async () => {
     const stored = await storage.getLanguage();
@@ -326,20 +321,30 @@ const SettingsScreen = ({ route, navigation }) => {
 
   const presentPaywallIfNeeded = async () => {
     try {
-      const paywallResult = await RevenueCatUI.presentPaywallIfNeeded({ requiredEntitlementIdentifier: entitlementIds.SNIPPETA_PRO });
+      const offering = await revenueCat.getCurrentOffering();
+      if (!offering?.availablePackages?.length) {
+        throw new Error('No packages are available in the current offering.');
+      }
+      const paywallResult = await RevenueCatUI.presentPaywallIfNeeded({
+        offering,
+        requiredEntitlementIdentifier: entitlementIds.SNIPPETA_PRO,
+      });
       console.log('SettingsScreen.js -> presentPaywallIfNeeded: paywall closed result:', paywallResult);
       switch (paywallResult) {
         case PAYWALL_RESULT.PURCHASED:
         case PAYWALL_RESULT.RESTORED:
           await updateEntitlements(user);
           break;
-        // other cases: PAYWALL_RESULT.NOT_PRESENTED, PAYWALL_RESULT.ERROR, PAYWALL_RESULT.CANCELLED
+        case PAYWALL_RESULT.ERROR:
+          banner.showErrorMessage(t(`errors:${readableErrorMessages.GET_PURCHASE_DATA_ERROR}`));
+          break;
+        // NOT_PRESENTED and CANCELLED require no error banner.
       }
       await analytics.logEvent('subscription_paywall_finished', { result: paywallResult });
       return paywallResult;
     } catch (error) {
       console.error('SettingsScreen.js -> presentPaywallIfNeeded: Paywall failed with error: ' + error.message);
-      banner.showErrorMessage(t('settings:paywallFailed', { error: error.message }));
+      banner.showErrorMessage(t(`errors:${readableErrorMessages.GET_PURCHASE_DATA_ERROR}`));
       return null;
     }
   };
@@ -439,7 +444,7 @@ const SettingsScreen = ({ route, navigation }) => {
           <Text style={[styles.descriptionText, { color: themer.getColor('screenHeader1.foreground'), marginBottom: 15 }]}><Trans i18nKey="settings:subscribed" values={{ type: subscription.type }} components={{ bold: <Text style={{ fontWeight: 'bold', color: colors.lightGreen }} /> }} /></Text>
         }
         { !subscription && 
-          <ActionButton iconImageSource={require('../assets/images/cart.png')} text={(subscriptionPrice ? t('settings:freeTrial', { price: subscriptionPrice }) : t('settings:freeTrialDefault'))} foregroundColor={themer.getColor('button1.foreground')} backgroundColor={themer.getColor('button1.background')} disabled={isLoading} onTapped={() => onSubscribeTapped()} />
+          <ActionButton iconImageSource={require('../assets/images/cart.png')} text={subscriptionPrice ? t('settings:freeTrial', { price: subscriptionPrice }) : t('settings:proThemeUnlocked.subscribe')} foregroundColor={themer.getColor('button1.foreground')} backgroundColor={themer.getColor('button1.background')} disabled={isLoading} onTapped={onSubscribeTapped} />
         }
       </View>
       <SectionList
