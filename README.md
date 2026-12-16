@@ -104,6 +104,12 @@ Now that you have successfully run the app, you can modify and debug it.
 5. Click "Distribute App" and follow the wizard
 6. The app will be uploaded to App Store Connect, where it can be used as a release or beta test build
 
+### For macOS (Mac Catalyst)
+
+Install the locked dependencies with `npm ci --legacy-peer-deps` and `cd ios && pod install`. Apply your local release configuration, then open `Snippeta.xcworkspace` from `main`. Select the **Snippeta** scheme and **Any Mac (Mac Catalyst)**, choose **Product > Archive**, and use the macOS distribution workflow in Organizer.
+
+The app and widget use the shared marketing version and the macOS-specific `CURRENT_PROJECT_VERSION[sdk=macosx*]` in the Xcode project. Keep `appSettings.BUILD_NUMBER` in sync with that value for Catalyst.
+
 ## Congratulations! 🎉
 
 You've successfully run, modified, and published this React Native app. 🎊

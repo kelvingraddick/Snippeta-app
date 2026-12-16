@@ -116,7 +116,9 @@ export default Sentry.wrap(function App() {
       .then(() => loadThemeAppearanceFromStorage()
       .then(() => loginWithStorage()));
 
-    OneSignal.initialize(appSettings.ONESIGNAL_APP_ID, handleNotificationClick, handleForegroundNotification);
+    if (!Platform.constants?.isMacCatalyst) {
+      OneSignal.initialize(appSettings.ONESIGNAL_APP_ID, handleNotificationClick, handleForegroundNotification);
+    }
 
     Linking.getInitialURL().then((url) => { if (url) { handleDeepLink({ url }); }}); // handle deep link from app launch
     const urlEventBinding = Linking.addEventListener('url', handleDeepLink);  // handle deep link while app running
@@ -164,7 +166,9 @@ export default Sentry.wrap(function App() {
         console.log(`App.js -> loginWithCredentials: Login successful with user ID ${user.id}`);
         await storage.saveCredentials(emailOrPhone, password);
         await loginToRevenueCat(user.id);
-        await OneSignal.loginUser(user.id, { 'app_version': appSettings.VERSION_NUMBER, 'build_number': appSettings.BUILD_NUMBER.toString() });
+        if (!Platform.constants?.isMacCatalyst) {
+          await OneSignal.loginUser(user.id, { 'app_version': appSettings.VERSION_NUMBER, 'build_number': appSettings.BUILD_NUMBER.toString() });
+        }
         await updateEntitlements(user);
         await updateDataForWidgets();
         await updateDataForKeyboard();
@@ -194,7 +198,9 @@ export default Sentry.wrap(function App() {
     dispatch({ type: 'LOGGING_OUT' });
     try {
       await storage.deleteCredentials();
-      OneSignal.logoutUser();  
+      if (!Platform.constants?.isMacCatalyst) {
+        OneSignal.logoutUser();
+      }
       await updateEntitlements();
       await updateDataForWidgets();
       await updateDataForKeyboard();

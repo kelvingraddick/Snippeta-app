@@ -37,19 +37,39 @@ target 'Snippeta' do
     react_native_post_install(
       installer,
       config[:reactNativePath],
-      :mac_catalyst_enabled => false,
+      :mac_catalyst_enabled => true,
       # :ccache_enabled => true
     )
 
-    # Xcode 27.1 rejects pod/resource targets below its supported iOS minimum.
-    # Preserve newer pod requirements and the app's own deployment target.
     installer.pods_project.targets.each do |pod_target|
       pod_target.build_configurations.each do |build_config|
+        case pod_target.name
+        when 'React-hermes', 'React-Core'
+          # React Native 0.77's Catalyst slice needs the Hermes headers explicitly.
+          build_config.build_settings['HEADER_SEARCH_PATHS[sdk=macosx*]'] = [
+            '$(inherited)', '"${PODS_ROOT}/hermes-engine/destroot/include"'
+          ]
+        when 'react-native-onesignal'
+          # Keep the notification SDK from initializing before JS starts on Mac.
+          build_config.build_settings['EXCLUDED_SOURCE_FILE_NAMES[sdk=macosx*]'] =
+            '$(inherited) UIApplication+RCTOnesignal.m'
+        end
+
+        # Xcode's Catalyst SDK maps 15.2 to macOS 12.1 and has no mapping for 15.1.
         deployment_target = build_config.build_settings['IPHONEOS_DEPLOYMENT_TARGET']
-        if deployment_target && Gem::Version.new(deployment_target) < Gem::Version.new('15.1')
-          build_config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.1'
+        if deployment_target && Gem::Version.new(deployment_target) < Gem::Version.new('15.2')
+          build_config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.2'
         end
       end
+    end
+
+    # React Native 0.77 passes an NSNumber to a BOOL delegate argument.
+    # Pass the original bool so Intel Catalyst compiles and false stays false.
+    instance_source = File.join(config[:reactNativePath], 'ReactCommon/react/runtime/platform/ios/ReactCommon/RCTInstance.mm')
+    if File.exist?(instance_source)
+      content = File.read(instance_source)
+      patched = content.sub('isFatal:errorData[@"isFatal"]', 'isFatal:error.isFatal')
+      File.write(instance_source, patched) if patched != content
     end
 
     # Swift in Xcode 27 synthesizes an initializer that conflicts with

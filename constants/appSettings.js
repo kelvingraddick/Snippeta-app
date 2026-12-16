@@ -1,8 +1,9 @@
+import { Platform } from 'react-native';
 import { LOG_LEVEL as REVENUE_CAT_LOG_LEVEL } from 'react-native-purchases';
 import { LogLevel as ONESIGNAL_LOG_LEVEL } from 'react-native-onesignal';
 export const appSettings = {
   VERSION_NUMBER: '2.10',
-  BUILD_NUMBER: 3,
+  BUILD_NUMBER: Platform.constants?.isMacCatalyst ? 47 : 3,
   SENTRY_ENABLED: true,
   SENTRY_DSN_URL: '{{SENTRY_DSN_URL}}',
   SENTRY_AUTH_TOKEN: '{{SENTRY_AUTH_TOKEN}}',

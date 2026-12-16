@@ -418,14 +418,14 @@ const SnippetsScreen = ({ route, navigation }) => {
           sections={snippetSections}
           keyExtractor={(item, index) => item.id}
           stickySectionHeadersEnabled={false}
-          refreshControl={
+          refreshControl={Platform.constants?.isMacCatalyst ? undefined : (
             <RefreshControl
               refreshing={isRefreshing}
               onRefresh={onRefresh}
               tintColor={themer.getColor('screenHeader1.foreground')}
               colors={[themer.getColor('screenHeader1.foreground')]}
             />
-          }
+          )}
           renderItem={({item, index, section}) => <SnippetView snippet={item} onSnippetTapped={onSnippetTapped} onSnippetMenuTapped={onSnippetMenuTapped} isHidden={item.source == snippetSources.STORAGE ? !isOnDeviceSectionVisible : !isCloudSectionVisible} isTop={index === 0} isBottom={index === section.data.length - 1} themer={themer} />}
           renderSectionHeader={({section: {title}}) => ( title &&
             <>
